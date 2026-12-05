@@ -13,7 +13,7 @@ out_dir = os.path.join(ROOT, 'public/data')
 os.makedirs(out_dir, exist_ok=True)
 
 FIELDS = ['id', 'category', 'category_name', 'type', 'status', 'title', 'authors', 'role', 'year', 'date', 'venue', 'publisher',
-          'volume', 'issue', 'article_number', 'pages', 'doi', 'doi_url', 'official_url', 'pmid', 'pmcid', 'oa_url', 'license',
+          'volume', 'issue', 'article_number', 'pages', 'doi', 'doi_url', 'link_url', 'official_url', 'pmid', 'pmcid', 'oa_url', 'license',
           'scholar_url', 'scholar_search_url', 'in_scholar', 'researchgate_url', 'in_researchgate', 'alt_versions', 'summary', 'topics', 'flags']
 
 def row(p):
@@ -43,7 +43,7 @@ def bib(p):
         if p['issue']: f['number'] = p['issue']
         if p['article_number']: f['pages'] = p['article_number']
     if p['doi']: f['doi'] = p['doi']
-    f['url'] = p['doi_url'] or p['official_url']
+    f['url'] = p.get('link_url') or p['doi_url'] or p['official_url']
     body = ',\n'.join(f'  {k} = {{{v}}}' if not v.startswith('{') else f'  {k} = {v}' for k, v in f.items())
     return f'@{kind}{{{p["id"]},\n{body}\n}}\n'
 

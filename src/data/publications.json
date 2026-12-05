@@ -62,6 +62,8 @@
       "alt_versions": [],
       "flags": [],
       "doi_url": "https://doi.org/10.1186/s40748-026-00308-0",
+      "doi_broken": false,
+      "link_url": "https://doi.org/10.1186/s40748-026-00308-0",
       "researchgate_url": "https://www.researchgate.net/publication/417404545_Determinants_of_optimal_number_of_ANC_visits_among_women_of_reproductive_age_in_Uganda_using_modified_poisson_GLM_regression_analysis",
       "in_researchgate": "Record exists (author entry unclaimed)",
       "scholar_search_url": ""
@@ -113,6 +115,8 @@
         "Publisher PDF not yet available (404); full text linked to the open-access article page"
       ],
       "doi_url": "https://doi.org/10.1186/s12920-026-02441-3",
+      "doi_broken": false,
+      "link_url": "https://doi.org/10.1186/s12920-026-02441-3",
       "researchgate_url": "https://www.researchgate.net/publication/412087671_Effect_of_SP110_single_nucleotide_polymorphisms_on_expression_of_selected_cytokines_in_a_Ugandan_population_with_pulmonary_tuberculosis",
       "in_researchgate": "Record exists (author entry unclaimed)",
       "scholar_search_url": "https://scholar.google.com/scholar?q=%22Effect%20of%20SP110%20single%20nucleotide%20polymorphisms%20on%20expression%20of%20selected%20cytokines%20in%20a%20Ugandan%20population%20with%20pulmonary%20tuberculosis%22"
@@ -161,6 +165,8 @@
       ],
       "flags": [],
       "doi_url": "https://doi.org/10.1186/s12982-026-03218-w",
+      "doi_broken": false,
+      "link_url": "https://doi.org/10.1186/s12982-026-03218-w",
       "researchgate_url": "https://www.researchgate.net/publication/417894218_Factors_associated_with_experiencing_sub_optimal_birth_intervals_among_Ugandan_women_of_reproductive_age_using_national_surveys_of_2000_to_2022",
       "in_researchgate": "Record exists (author entry unclaimed)",
       "scholar_search_url": "https://scholar.google.com/scholar?q=%22Factors%20associated%20with%20experiencing%20sub%20optimal%20birth%20intervals%20among%20Ugandan%20women%20of%20reproductive%20age%20using%20national%20surveys%20of%202000%20to%202022%22"
@@ -209,6 +215,8 @@
         "No DOI assigned by the journal"
       ],
       "doi_url": "",
+      "doi_broken": false,
+      "link_url": "https://synthesis-medicine.org/index.php/journal/article/view/43",
       "researchgate_url": "",
       "in_researchgate": "Not found in author-name search (title check blocked by ResearchGate)",
       "scholar_search_url": "https://scholar.google.com/scholar?q=%22Precision%20Medicine%20in%20Africa%3A%20A%20Systematic%20Review%20of%20Genomic%20Resilience%20and%20Structural%20Gaps%22"
@@ -257,6 +265,8 @@
         "No DOI assigned by the journal"
       ],
       "doi_url": "",
+      "doi_broken": false,
+      "link_url": "https://synthesis-medicine.org/index.php/journal/article/view/53",
       "researchgate_url": "",
       "in_researchgate": "Not found in author-name search (title check blocked by ResearchGate)",
       "scholar_search_url": ""
@@ -312,6 +322,8 @@
         "Duplicate Google Scholar entry (version 1 under a different title)"
       ],
       "doi_url": "",
+      "doi_broken": false,
+      "link_url": "https://synthesis-medicine.org/index.php/journal/article/view/54",
       "researchgate_url": "",
       "in_researchgate": "Not found in author-name search (title check blocked by ResearchGate)",
       "scholar_search_url": ""
@@ -359,6 +371,8 @@
         "No DOI assigned by the journal"
       ],
       "doi_url": "",
+      "doi_broken": false,
+      "link_url": "https://synthesis-medicine.org/index.php/journal/article/view/37",
       "researchgate_url": "",
       "in_researchgate": "Not found in author-name search (title check blocked by ResearchGate)",
       "scholar_search_url": ""
@@ -405,6 +419,8 @@
         "Journal page lists Agnes Kindiki twice (as “Agnes Kindiki” and “Kindiki Agnes”); shown once here"
       ],
       "doi_url": "",
+      "doi_broken": false,
+      "link_url": "https://synthesis-medicine.org/index.php/journal/article/view/56",
       "researchgate_url": "",
       "in_researchgate": "Not found in author-name search (title check blocked by ResearchGate)",
       "scholar_search_url": ""
@@ -452,6 +468,8 @@
         "No DOI assigned by the journal"
       ],
       "doi_url": "",
+      "doi_broken": false,
+      "link_url": "https://synthesis-medicine.org/index.php/journal/article/view/75",
       "researchgate_url": "",
       "in_researchgate": "Not found in author-name search (title check blocked by ResearchGate)",
       "scholar_search_url": ""
@@ -499,6 +517,8 @@
         "No DOI assigned by the journal"
       ],
       "doi_url": "",
+      "doi_broken": false,
+      "link_url": "https://synthesis-medicine.org/index.php/journal/article/view/78",
       "researchgate_url": "",
       "in_researchgate": "Not found in author-name search (title check blocked by ResearchGate)",
       "scholar_search_url": ""
@@ -523,10 +543,11 @@
       "article_number": "Working Paper No. 119",
       "pages": "",
       "doi": "10.69814/wp/2026119",
-      "official_url": "https://www.gdn.int/strengthening-urban-land-conflict-management-and-tenure-security-post-covid-land-governance",
+      "official_url": "https://www.gdn.int/knowledge-hub/working-papers/strengthening-urban-land-conflict-management-and-tenure-security-in-post-covid-land-governance-experiences-and-lessons-from-lusanja-and-lusanja-informal-settlements-in-kampala-city-region-uganda",
+      "doi_broken": true,
       "pmid": "",
       "pmcid": "",
-      "oa_url": "https://www.gdn.int/sites/default/files/WORKING%20PAPER%20SERIES%20no.119.pdf",
+      "oa_url": "https://www.gdn.int/uploads/knowledge-hub/working-paper/working-papers-61-121/documents/WORKING_PAPER_SERIES_no_119_1df95a38dd.pdf",
       "license": "Free to read (publisher-hosted)",
       "status": "Published",
       "featured": false,
@@ -539,9 +560,11 @@
       ],
       "alt_versions": [],
       "flags": [
-        "Published title repeats “Lusanja”; abstract names the second settlement Ssekanyonyi — publisher error to raise with GDN"
+        "Published title repeats “Lusanja”; abstract names the second settlement Ssekanyonyi — publisher error to raise with GDN",
+        "DOI currently resolves to a GDN 404 page after GDN’s website change (checked 5 Dec 2026); website links point to GDN’s new paper page instead — ask GDN to update the DOI registration"
       ],
       "doi_url": "https://doi.org/10.69814/wp/2026119",
+      "link_url": "https://www.gdn.int/knowledge-hub/working-papers/strengthening-urban-land-conflict-management-and-tenure-security-in-post-covid-land-governance-experiences-and-lessons-from-lusanja-and-lusanja-informal-settlements-in-kampala-city-region-uganda",
       "researchgate_url": "",
       "in_researchgate": "Not found in author-name search (title check blocked by ResearchGate)",
       "scholar_search_url": "https://scholar.google.com/scholar?q=%22Strengthening%20Urban%20Land%20Conflict%20Management%20and%20Tenure%20Security%20in%20Post-Covid%20Land%20Governance%3A%20Experiences%20and%20lessons%20from%20Lusanja%20and%20Lusanja%20informal%20settlements%20in%20Kampala%20City%20Region%2C%20Uganda%22"

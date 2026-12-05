@@ -18,11 +18,11 @@ const jsonld = {
   '@context': 'https://schema.org',
   '@graph': publications.map((p) => ({
     '@type': p.category === 'C' ? 'Report' : 'ScholarlyArticle',
-    '@id': p.doi_url || p.official_url,
+    '@id': p.link_url,
     headline: p.title,
     name: p.title,
     datePublished: p.date || String(p.year),
-    url: p.doi_url || p.official_url,
+    url: p.link_url,
     ...(p.doi ? { identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: p.doi } } : {}),
     sameAs: [p.official_url, p.scholar_url, p.researchgate_url, p.pmid ? `https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/` : ''].filter(Boolean),
     isPartOf: { '@type': p.category === 'C' ? 'CreativeWorkSeries' : 'Periodical', name: p.venue },
@@ -87,13 +87,13 @@ const jsonld = {
                   <span class="tag navy">{p.role}</span>
                   <span class="tag teal">{p.year}</span>
                 </div>
-                <h3><a href={p.doi_url || p.official_url} rel="noopener" target="_blank">{p.title}</a></h3>
+                <h3><a href={p.link_url} rel="noopener" target="_blank">{p.title}</a></h3>
                 <p class="authors">{p.authors.map((a, i) => <>{isMe(a) ? <strong>{a}</strong> : a}{i < p.authors.length - 1 ? ', ' : ''}</>)}</p>
                 <p class="venue"><em>{p.venue}</em>{details(p) ? `, ${details(p)}` : ''} ({p.year}){p.status.startsWith('Published (') ? ` · ${p.status.replace('Published ', '')}` : ''}</p>
                 {p.summary && <p class="summary">{p.summary}</p>}
                 <div class="links">
-                  {p.doi && <a href={p.doi_url} rel="noopener" target="_blank">DOI: {p.doi}</a>}
-                  {!p.doi && <a href={p.official_url} rel="noopener" target="_blank">Publisher page</a>}
+                  {p.doi && <a href={p.link_url} rel="noopener" target="_blank" title={p.doi_broken ? 'The DOI currently does not resolve to this paper; this link opens the publisher’s page' : undefined}>DOI: {p.doi}</a>}
+                  {(!p.doi || p.doi_broken) && <a href={p.official_url} rel="noopener" target="_blank">Publisher page</a>}
                   {p.oa_url && <a href={p.oa_url} rel="noopener" target="_blank">Full text{p.license ? ` (${p.license})` : ''}</a>}
                   {p.pmid && <a href={`https://pubmed.ncbi.nlm.nih.gov/${p.pmid}/`} rel="noopener" target="_blank">PubMed</a>}
                   {p.scholar_url && <a href={p.scholar_url} rel="noopener" target="_blank">Google Scholar</a>}
