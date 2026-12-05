@@ -20,6 +20,9 @@ export type Publication = {
   pages: string;
   doi: string;
   doi_url: string;
+  doi_broken: boolean;
+  /** Where every clickable link to the paper goes (DOI, or the publisher page when the DOI is broken or missing). */
+  link_url: string;
   official_url: string;
   pmid: string;
   pmcid: string;

@@ -70,7 +70,7 @@ const expertise = [
         {featuredPubs.map((p) => (
           <article class="card reveal pub">
             <div><span class="tag">{typeLabels[p.category]}</span><span class="tag navy">{p.role}</span></div>
-            <h3><a href={p.doi_url || p.official_url} rel="noopener" target="_blank">{p.title}</a></h3>
+            <h3><a href={p.link_url} rel="noopener" target="_blank">{p.title}</a></h3>
             <p class="muted"><em>{p.venue}</em> ({p.year})</p>
           </article>
         ))}
