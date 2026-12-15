@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-16
+- Added project: Improving Freight Flow and Predictability on Uganda’s Northern Corridor (Nov 2026; statistician and field team lead, Elegu and Kamdini), with three weigh-station photos.
+- Marked Kampala–Kasese floods and health, Kisoro heat wave, Urban Futures, Kafu nature-based solutions and maternal health projects as completed.
+- Changed “Part-Time Lecturer” to “Lecturer – Statistics”; removed the Mustib Statistical Consultancy role.
+- Regenerated the public CV PDF.
+
+## 2026-12-05
+- GDN Working Paper 119 links now open GDN’s new paper page (the DOI currently resolves to a GDN 404).
+
 ## 1.0.0 — 2026-11-19
 - First version: Home, About (with education), Research & Publications (filterable, searchable), Projects, Experience, Services, Teaching, Skills, Achievements, CV (web + PDF), Contact, 404.
 - Content drawn from the CV and research profile (November 2026); publication metadata verified against Crossref and journal pages.

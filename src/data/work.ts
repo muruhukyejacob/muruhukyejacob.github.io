@@ -16,6 +16,25 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: 'northern-corridor-freight',
+    title: 'Improving Freight Flow and Predictability on Uganda’s Northern Corridor',
+    status: 'Completed',
+    period: 'November 2026',
+    area: 'Transport & trade',
+    location: 'Elegu and Kamdini weigh stations, northern Uganda',
+    image: 'northern-corridor-night',
+    imageAlt: 'Fuel tanker with drawbar trailer being weighed at night on a weighbridge deck at a Northern Corridor weigh station',
+    summary:
+      'A study of freight flow and its predictability along Uganda’s Northern Corridor, with fieldwork at weigh stations combining driver interviews, key informant interviews and focus group discussions.',
+    role: [
+      'Statistician: helped frame the questionnaire clearly and designed the electronic data collection tool in KoboToolbox',
+      'Ran data quality assessment checks and harmonised the datasets after field clarifications',
+      'Team lead for data collection at the Elegu and Kamdini stations',
+      'Conducted driver interviews, key informant interviews and focus group discussions',
+    ],
+    methods: ['Driver survey', 'KIIs and FGDs', 'KoboToolbox', 'Data quality assurance', 'Dataset harmonisation'],
+  },
+  {
     slug: 'karamoja-crva',
     title: 'Climate Risk & Vulnerability Assessment, Karamoja',
     status: 'Completed',
@@ -36,7 +55,7 @@ export const projects: Project[] = [
   {
     slug: 'kampala-kasese-flood-health',
     title: 'Climate, Health & Neighbourhood Wellbeing: Floods and Health in Kampala and Kasese',
-    status: 'Ongoing',
+    status: 'Completed',
     period: '2025 – 2026',
     area: 'Climate & health',
     location: 'Kampala and Kasese',
@@ -54,7 +73,7 @@ export const projects: Project[] = [
   {
     slug: 'kisoro-heat-wave',
     title: 'Heat-Wave Study, Kisoro',
-    status: 'Ongoing',
+    status: 'Completed',
     period: '2025 – 2026',
     area: 'Climate & health',
     location: 'Kisoro District',
@@ -68,8 +87,8 @@ export const projects: Project[] = [
   {
     slug: 'urban-futures',
     title: 'Urban Futures: Co-design in Kampala’s Informal Settlements',
-    status: 'Ongoing',
-    period: '2025 – present',
+    status: 'Completed',
+    period: '2025 – 2026',
     area: 'Urban resilience',
     location: 'Kampala',
     image: 'workshop-facilitation',
@@ -103,7 +122,7 @@ export const projects: Project[] = [
   {
     slug: 'kafu-nbs',
     title: 'Nature-Based Solutions, Kafu Catchment',
-    status: 'Ongoing',
+    status: 'Completed',
     period: '2025 – 2026',
     area: 'Climate change',
     location: 'Hoima',
@@ -115,8 +134,8 @@ export const projects: Project[] = [
   {
     slug: 'maternal-health-udhs',
     title: 'Maternal and Reproductive Health Using National Surveys',
-    status: 'Ongoing',
-    period: '2024 – present',
+    status: 'Completed',
+    period: '2024 – 2026',
     area: 'Public health',
     location: 'Uganda (national)',
     summary:
@@ -261,6 +280,8 @@ export const skillGroups = [
 ];
 
 export const gallery = [
+  { image: 'northern-corridor-entry', alt: 'Weigh Station Entry sign at a weigh station on Uganda’s Northern Corridor, with trucks queued behind', caption: 'Weigh station fieldwork, Northern Corridor' },
+  { image: 'northern-corridor-axles', alt: 'Close view of a multi-axle fuel tanker trailer on a weighbridge deck', caption: 'Multi-axle trailer on a weighbridge deck, Northern Corridor' },
   { image: 'workshop-presenting', alt: 'Muruhukye Jacob presenting during an Urban Futures workshop', caption: 'Urban Futures workshop, Kampala' },
   { image: 'systems-mapping', alt: 'Muruhukye Jacob leading a systems-mapping discussion with workshop participants', caption: 'Community systems-mapping workshop' },
   { image: 'conference-serena', alt: 'Muruhukye Jacob at a renewable energy conference at the Kampala Serena Hotel', caption: 'Renewable energy conference, Kampala Serena Hotel' },

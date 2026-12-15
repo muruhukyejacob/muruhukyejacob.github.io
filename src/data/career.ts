@@ -44,7 +44,7 @@ export const experience = [
     ],
   },
   {
-    role: 'Part-Time Lecturer – Statistics',
+    role: 'Lecturer – Statistics',
     org: 'Metropolitan International University',
     place: 'Kampala',
     period: 'Mar 2026 – present',
@@ -53,18 +53,15 @@ export const experience = [
       'Supervises interns and mentors students on data management and dissertation analysis.',
     ],
   },
-  {
-    role: 'Statistical Consultant',
-    org: 'Mustib Statistical Consultancy',
-    place: 'Kampala',
-    period: 'Jan 2024 – Dec 2025',
-    points: [
-      'Designed surveys and data collection instruments; cleaned and analysed client datasets in R, Stata and advanced Excel; wrote client reports.',
-    ],
-  },
 ];
 
 export const fieldAssignments = [
+  {
+    role: 'Statistician and Field Team Lead (Elegu and Kamdini stations)',
+    org: 'Improving Freight Flow and Predictability on Uganda’s Northern Corridor',
+    period: 'Nov 2026',
+    text: 'Helped frame the questionnaire, designed the KoboToolbox electronic tool, ran data quality checks and harmonised datasets after field clarifications; led data collection at Elegu and Kamdini and conducted driver interviews, KIIs and FGDs.',
+  },
   {
     role: 'Field Consultant – Quantitative & Qualitative Data Collection',
     org: 'UNCDF Climate Risk & Vulnerability Assessment, Karamoja (Moroto, Kotido, Nakapiripirit); MUCCRI with Oiko',
@@ -136,7 +133,7 @@ export const certificates = [
 export const milestones = [
   { year: '2026', text: 'Eleven research outputs published, including two as first author and one as corresponding author.' },
   { year: '2026', text: 'Lead Trainer, R Programming — ASCA 10-day R & Stata training.' },
-  { year: '2026', text: 'Appointed part-time statistics lecturer at Metropolitan International University.' },
+  { year: '2026', text: 'Appointed statistics lecturer at Metropolitan International University.' },
   { year: '2026', text: 'Co-founded ASCA Consult.' },
   { year: '2025', text: 'Joined MUCCRI and the Urban Action Lab, Makerere University, as Statistician & Researcher.' },
   { year: '2025', text: 'Certified in Good Clinical Practice (NIDA Clinical Trials Network).' },
