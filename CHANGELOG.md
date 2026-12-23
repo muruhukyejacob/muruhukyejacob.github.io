@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-24
+- Master of Biostatistics shown as completed (2024–2026); graduation added to milestones; biographies updated.
+- Maternal and reproductive health project retitled as the Master of Biostatistics dissertation, with a new photo.
+- New photos for the Kafu nature-based solutions and clinical-trials evidence synthesis projects.
+- Removed the honours class from the BSc entry.
+- Regenerated the public CV PDF.
+
 ## 2026-12-16
 - Added project: Improving Freight Flow and Predictability on Uganda’s Northern Corridor (Nov 2026; statistician and field team lead, Elegu and Kamdini), with three weigh-station photos.
 - Marked Kampala–Kasese floods and health, Kisoro heat wave, Urban Futures, Kafu nature-based solutions and maternal health projects as completed.

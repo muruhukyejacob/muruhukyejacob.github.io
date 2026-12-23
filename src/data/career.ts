@@ -84,13 +84,13 @@ export const fieldAssignments = [
 
 export const education = [
   {
-    award: 'Master of Biostatistics (final stage)',
+    award: 'Master of Biostatistics',
     org: 'Makerere University School of Public Health',
-    period: '2024 – present',
+    period: '2024 – 2026',
     note: 'Dissertation: effect of educational attainment on modern contraceptive use — a multilevel analysis of the Uganda Demographic and Health Survey 2022 (R; propensity score matching, multiple correspondence analysis, multilevel models).',
   },
   {
-    award: 'Bachelor of Science in Statistics, Second Class Honours',
+    award: 'Bachelor of Science in Statistics',
     org: 'Kyambogo University',
     period: '2016 – 2019',
     note: 'Degree conferred 23 September 2021.',
@@ -131,6 +131,7 @@ export const certificates = [
 ];
 
 export const milestones = [
+  { year: '2026', text: 'Graduated with a Master of Biostatistics from Makerere University School of Public Health.' },
   { year: '2026', text: 'Eleven research outputs published, including two as first author and one as corresponding author.' },
   { year: '2026', text: 'Lead Trainer, R Programming — ASCA 10-day R & Stata training.' },
   { year: '2026', text: 'Appointed statistics lecturer at Metropolitan International University.' },

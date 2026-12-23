@@ -126,6 +126,8 @@ export const projects: Project[] = [
     period: '2025 – 2026',
     area: 'Climate change',
     location: 'Hoima',
+    image: 'nbs-seedling',
+    imageAlt: 'Hands planting a young tree seedling in fresh soil',
     summary:
       'Household survey research on nature-based solutions in the Kafu catchment, analysed within MUCCRI’s nature-based-solutions portfolio.',
     role: ['Statistical analysis and reporting', 'Field data supervision in Hoima'],
@@ -133,14 +135,16 @@ export const projects: Project[] = [
   },
   {
     slug: 'maternal-health-udhs',
-    title: 'Maternal and Reproductive Health Using National Surveys',
+    title: 'Master of Biostatistics Dissertation: Maternal and Reproductive Health Using National Surveys',
     status: 'Completed',
     period: '2024 – 2026',
     area: 'Public health',
     location: 'Uganda (national)',
     summary:
-      'Secondary analyses of Uganda Demographic and Health Survey and Malaria Indicator Survey data on antenatal care, birth intervals and modern contraceptive use, including the Master of Biostatistics dissertation.',
-    role: ['First author and co-author of published and submitted manuscripts', 'Survey-weighted, multilevel and causal-inference analysis'],
+      'My Master of Biostatistics dissertation research at Makerere University School of Public Health, using Uganda Demographic and Health Survey and Malaria Indicator Survey data on antenatal care, birth intervals and modern contraceptive use. The dissertation examined the effect of educational attainment on modern contraceptive use with a multilevel analysis of the 2022 Uganda Demographic and Health Survey.',
+    image: 'maternal-contraceptive',
+    imageAlt: 'Close-up of hands preparing a single-dose injectable contraceptive',
+    role: ['Dissertation research for the Master of Biostatistics (completed 2026)', 'First author and co-author of published and submitted manuscripts', 'Survey-weighted, multilevel and causal-inference analysis in R'],
     methods: ['Complex survey weights', 'Modified Poisson GLM', 'Multilevel models', 'Propensity score matching'],
   },
   {
@@ -150,6 +154,8 @@ export const projects: Project[] = [
     period: '2026',
     area: 'Evidence synthesis',
     location: 'Africa (registry-based)',
+    image: 'clinical-lab',
+    imageAlt: 'Laboratory technician pipetting a sample into a point-of-care CD4 testing device',
     summary:
       'A series of registry-based analyses and systematic reviews on genomic readiness, zoonoses, antimicrobial resistance, digital trials, sickle cell disease and community advisory structures in African clinical trials.',
     role: ['First author of the precision-medicine review; co-author of six further papers', 'Data extraction and analysis of ClinicalTrials.gov records'],
