@@ -42,7 +42,7 @@ export const stats = [
   { value: '11', label: 'Research outputs published in 2026' },
   { value: '30+', label: 'Master’s and PhD students supported' },
   { value: '2', label: 'First-author publications' },
-  { value: '5', label: 'Statistics modules taught' },
+  { value: '8', label: 'Statistics modules taught' },
 ];
 
 export const interests = [

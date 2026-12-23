@@ -39,7 +39,7 @@ const expertise = [
   <section class="stats-band">
     <div class="container grid grid-4">
       {stats.map((s) => (
-        <div class="stat reveal"><span class="num">{s.value}</span><span class="lbl">{s.label}</span></div>
+        <div class="stat reveal"><span class="num" data-count={parseInt(s.value, 10)} data-suffix={s.value.replace(/^\d+/, '')}>{s.value}</span><span class="lbl">{s.label}</span></div>
       ))}
     </div>
   </section>
@@ -124,6 +124,25 @@ const expertise = [
   </section>
 </Base>
 
+<script>
+  // Count the headline numbers up from zero when they scroll into view (final value stays in the HTML for no-JS and search engines).
+  const nums = document.querySelectorAll<HTMLElement>('.stat .num[data-count]');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const run = (el: HTMLElement) => {
+    const end = Number(el.dataset.count), suffix = el.dataset.suffix ?? '', dur = 1600, t0 = performance.now();
+    const step = (t: number) => {
+      const k = Math.min(1, (t - t0) / dur), eased = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(end * eased) + (k === 1 ? suffix : '');
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { run(e.target as HTMLElement); io.unobserve(e.target); } }), { threshold: 0.4 });
+    nums.forEach((el) => { el.textContent = '0'; io.observe(el); });
+  }
+</script>
+
 <style>
   .hero { padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(3rem, 6vw, 4.5rem); background: radial-gradient(1200px 500px at 85% 0%, #f3e6cf 0%, transparent 60%), var(--paper); }
   .hero-grid { display: grid; grid-template-columns: 1.25fr .9fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
@@ -136,7 +155,7 @@ const expertise = [
   @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .hero-photo { order: -1; max-width: 320px; } }
   .stats-band { background: var(--navy); color: #fff; padding: 2.2rem 0; }
   .stat { display: flex; flex-direction: column; gap: .2rem; border-left: 3px solid var(--accent); padding-left: 1rem; }
-  .stat .num { font-family: var(--serif); font-size: 2.4rem; font-weight: 700; line-height: 1; }
+  .stat .num { font-family: var(--serif); font-size: 2.4rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
   .stat .lbl { color: #c9d6e4; font-size: .95rem; }
   .exp .ico { display: inline-grid; place-items: center; width: 48px; height: 48px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); margin-bottom: .9rem; }
   .head-row { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; }

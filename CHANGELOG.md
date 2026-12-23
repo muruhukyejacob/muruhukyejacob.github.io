@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24 (home stats and biography)
+- Home page headline numbers now count up when they come into view (static for reduced-motion users); modules taught updated from 5 to 8 to match the Teaching page.
+- Academic biography on the publications page expanded to four justified paragraphs.
+
 ## 2026-12-24 (CV)
 - CV page text justified (with hyphenation); CV strengthened with a two-paragraph professional profile, core competencies, a leadership and management section, selected research projects and additional skills; header adds "Research Team Leader".
 - Public CV PDF regenerated (8 pages; still no phone number).
