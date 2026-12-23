@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 (My Skills)
+- New "My Skills" page (/skills/): dashboards, GitHub, graphic design, novel writing, scientific writing, Class B driving, responsible use of AI, building systems and applications, plus the technical toolkit.
+- Example interactive dashboard (/skills/dashboards/survey-monitoring/, synthetic data) with a step-by-step guide, filters, drill-down, table views and CSV export; matching PDF snapshot in public/dashboards/ (regenerate with scripts/make-dashboard-pdf.py).
+- Ribbon restyled: navy–teal band with gold stars to match the site.
+
 ## 2026-12-24 (later)
 - Expanded responsibilities for every employment role and field assignment (field assignments now listed as bullet points).
 - Teaching modules list updated to include Language Programming, Stochastic Modelling and Biostatistics and Epidemiology.

@@ -135,12 +135,12 @@ figcaption { font-size: .88rem; color: var(--muted); margin-top: .5rem; }
 }
 
 /* Announcement ribbon: text scrolls right to left; pauses on hover/focus; static for reduced motion */
-.ribbon { display: block; overflow: hidden; background: #9c5d0c; color: #fff; text-decoration: none; font-weight: 600; font-size: .92rem; white-space: nowrap; position: relative; z-index: 60; }
-.ribbon:hover, .ribbon:focus-visible { color: #fff; background: #7d4a08; }
+.ribbon { display: block; overflow: hidden; background: linear-gradient(90deg, #0e2a47 0%, #1f6f78 50%, #0e2a47 100%); border-bottom: 2px solid #c9821f; color: #fff; text-decoration: none; font-weight: 600; font-size: .92rem; white-space: nowrap; position: relative; z-index: 60; }
+.ribbon:hover, .ribbon:focus-visible { color: #fff; background: #0e2a47; }
 .ribbon-track { display: inline-flex; width: max-content; animation: ribbon-scroll 38s linear infinite; }
 .ribbon-group { display: inline-flex; flex-shrink: 0; }
 .ribbon-item { padding: .55rem 0; }
-.ribbon-item::after { content: '★'; padding: 0 2rem; opacity: .75; }
+.ribbon-item::after { content: '★'; padding: 0 2rem; color: #f0b85c; }
 .ribbon:hover .ribbon-track, .ribbon:focus-visible .ribbon-track { animation-play-state: paused; }
 @keyframes ribbon-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {

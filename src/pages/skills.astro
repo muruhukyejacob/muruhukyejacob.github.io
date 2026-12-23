@@ -1,25 +1,289 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
 import { skillGroups } from '../data/work';
+import { site } from '../data/site';
+
+const toc = [
+  ['dashboards', 'Dashboards'],
+  ['github', 'Use of GitHub'],
+  ['graphic-design', 'Graphic design'],
+  ['novel-writing', 'Novel writing'],
+  ['scientific-writing', 'Scientific writing'],
+  ['driving', 'Driving (Class B)'],
+  ['responsible-ai', 'Responsible use of AI'],
+  ['systems', 'Building systems & applications'],
+  ['toolkit', 'Technical toolkit'],
+];
+
+const formats = [
+  { icon: 'external', t: 'Interactive HTML', d: 'Opens in any browser on a phone or computer. Users filter, hover for exact values and drill down. Best for supervisors and teams who check progress daily.' },
+  { icon: 'download', t: 'PDF dashboard report', d: 'A fixed, printable one- or two-page snapshot for board meetings, donors, email attachments and the record. Works offline.' },
+  { icon: 'github', t: 'Hosted on GitHub Pages', d: 'A dashboard published at a web link with version control, free hosting and automatic rebuilds when the data or code change.' },
+  { icon: 'chart', t: 'R, Python & Excel', d: 'R Markdown / Shiny-style reports, Python notebooks, and Excel dashboards with pivot tables, slicers and VBA automation — whichever the team can maintain.' },
+];
+
+const kinds = [
+  ['Survey field monitoring', 'Daily submissions against target, enumerator performance, completeness and data-quality flags during data collection.'],
+  ['Monitoring, evaluation & learning', 'Indicators against baselines and targets, by district, quarter or programme component, for M&E officers and donors.'],
+  ['Climate–health surveillance', 'Rainfall, flood or heat events alongside health outcomes, to see where and when communities are most affected.'],
+  ['Education & learning outcomes', 'Baseline-to-endline literacy and numeracy, coaching and school-support priorities.'],
+  ['Research & publication metrics', 'Outputs by type and year, collaborations and links to full text — like the publications page on this site.'],
+  ['Teaching & assessment', 'Marks, cumulative scores and module performance for lecturers and academic administrators.'],
+];
 ---
-<Base title="Skills & Technical Expertise" description="Technical skills of Muruhukye Jacob: R, Stata, Python, SQL, SPSS; multilevel, survival and causal-inference methods; KoboToolbox, ODK, SurveyCTO; NVivo, MAXQDA; AI-assisted research workflows.">
-  <PageHero eyebrow="Skills" title="Technical expertise" lead="Statistical software, methods, data systems and research tools I use in day-to-day work." />
-  <section class="section">
-    <div class="container grid grid-2">
-      {skillGroups.map((g) => (
-        <div class="card reveal">
-          <h3>{g.title}</h3>
-          <div>{g.items.map((i) => <span class="tag navy">{i}</span>)}</div>
+<Base title="My Skills" description="Skills of Muruhukye Jacob: interactive and PDF dashboards, GitHub, graphic design, novel and scientific writing, Class B driving, responsible use of AI, and building systems and applications.">
+  <PageHero eyebrow="My skills" title="My skills, among many" lead="Beyond statistics and research methods, these are the practical skills I bring to projects, teams and clients." />
+
+  <nav class="toc container" aria-label="Skills on this page">
+    {toc.map(([id, label], i) => <a href={`#${id}`}><span>{i < 8 ? i + 1 : '+'}</span>{label}</a>)}
+  </nav>
+
+  <!-- 1. Dashboards -->
+  <section class="section skill" id="dashboards">
+    <div class="container">
+      <span class="eyebrow">1 · Dashboards</span>
+      <h2>Visualisation dashboards</h2>
+      <div class="two">
+        <div>
+          <p class="lead-sm">A good dashboard turns rows of data into answers people can act on — at a glance, without waiting for a report.</p>
+          <h3>Why dashboards matter</h3>
+          <ul class="ticks">
+            <li><strong>Faster decisions:</strong> managers see progress against targets today, not at the end of the project.</li>
+            <li><strong>Problems caught early:</strong> data-quality issues, under-performing sites or unusual trends show up while they can still be fixed.</li>
+            <li><strong>One shared picture:</strong> field teams, supervisors, partners and donors all look at the same up-to-date numbers.</li>
+            <li><strong>Accountability and transparency:</strong> indicators, targets and sources are visible and traceable.</li>
+            <li><strong>Accessible to non-statisticians:</strong> clear charts, plain labels and guided filters make evidence usable by everyone.</li>
+          </ul>
         </div>
-      ))}
+        <div class="card how">
+          <h3>How to navigate one of my dashboards</h3>
+          <ol>
+            <li><strong>Start with the headline tiles</strong> — the key numbers for the current selection.</li>
+            <li><strong>Set the filters</strong> (district, period, group) in the row above the charts.</li>
+            <li><strong>Hover or tap</strong> any line, bar or cell for its exact value.</li>
+            <li><strong>Click to drill down</strong> — for example, a bar focuses the detail table on that group.</li>
+            <li><strong>Open “Show as table”</strong> under a chart to read the numbers directly.</li>
+            <li><strong>Export</strong> what you see as CSV, print it, or open the PDF version.</li>
+          </ol>
+        </div>
+      </div>
+
+      <h3 class="mt">Formats I deliver</h3>
+      <div class="grid grid-4">
+        {formats.map((f) => <div class="card fmt"><span class="ico"><Icon name={f.icon} size={22} /></span><h4>{f.t}</h4><p class="muted">{f.d}</p></div>)}
+      </div>
+
+      <h3 class="mt">Examples you can open</h3>
+      <div class="grid grid-3 examples">
+        <article class="card ex">
+          <a href="/skills/dashboards/survey-monitoring/"><img src="/dashboards/preview-survey-monitoring.jpg" alt="Screenshot of the household survey field-monitoring dashboard with headline tiles, a daily interviews line chart and an enumerator bar chart" width="800" height="500" loading="lazy" /></a>
+          <div class="b"><span class="tag">HTML · interactive</span><h4>Survey field-monitoring dashboard</h4><p class="muted">Progress against target, daily interviews, enumerator performance and records to fix. Includes a built-in guide.</p><a class="btn btn-primary sm" href="/skills/dashboards/survey-monitoring/">Open dashboard</a></div>
+        </article>
+        <article class="card ex">
+          <a href="/dashboards/Survey_Monitoring_Dashboard_Example.pdf" target="_blank" rel="noopener"><img src="/dashboards/preview-survey-pdf.jpg" alt="Preview of the one-page PDF version of the survey monitoring dashboard" width="800" height="566" loading="lazy" /></a>
+          <div class="b"><span class="tag">PDF · printable</span><h4>PDF dashboard report</h4><p class="muted">The same dashboard as a one-page A4 snapshot for meetings, email and filing.</p><a class="btn btn-primary sm" href="/dashboards/Survey_Monitoring_Dashboard_Example.pdf" target="_blank" rel="noopener">Open PDF</a></div>
+        </article>
+        <article class="card ex">
+          <a href="/example-dashboard/"><img src="/dashboards/preview-example.jpg" alt="Screenshot of the example learning and coaching dashboard" width="800" height="500" loading="lazy" /></a>
+          <div class="b"><span class="tag">HTML · GitHub Pages</span><h4>Learning & coaching dashboard</h4><p class="muted">Baseline-to-endline literacy and numeracy, coaching and school-support priorities for a pre-primary programme.</p><a class="btn btn-primary sm" href="/example-dashboard/">Open dashboard</a></div>
+        </article>
+      </div>
+      <p class="muted small">All example dashboards use synthetic data. Their source code is on <a href="https://github.com/muruhukyejacob/muruhukyejacob.github.io" rel="noopener" target="_blank">GitHub</a>.</p>
+
+      <h3 class="mt">Dashboards I can build for you</h3>
+      <div class="grid grid-3">
+        {kinds.map(([t, d]) => <div class="kind"><h4>{t}</h4><p class="muted">{d}</p></div>)}
+      </div>
     </div>
   </section>
-  <section class="section alt">
-    <div class="container narrow">
-      <h2>Responsible use of AI in research</h2>
-      <p>I use AI tools to support coding, document review, information synthesis and teaching preparation — always with independent verification of every output, and with attention to accurate referencing, confidentiality and research integrity.</p>
+
+  <!-- 2. GitHub -->
+  <section class="section alt skill" id="github">
+    <div class="container two">
+      <div>
+        <span class="eyebrow">2 · Use of GitHub</span>
+        <h2>Version control, collaboration and publishing with GitHub</h2>
+        <ul class="ticks">
+          <li><strong>Version-controlled analysis:</strong> R, Stata and Python scripts kept in repositories, so every change to a cleaning or analysis step is recorded and reversible.</li>
+          <li><strong>Reproducible research:</strong> code, documentation and outputs together, so results can be re-run and checked by supervisors, co-authors and reviewers.</li>
+          <li><strong>Publishing websites and dashboards:</strong> this website and its example dashboards are hosted free on GitHub Pages and rebuilt automatically by GitHub Actions whenever I push a change.</li>
+          <li><strong>Collaboration:</strong> branches and pull requests for reviewing changes before they go live.</li>
+        </ul>
+        <a class="btn btn-ghost" href={site.links.github} rel="me noopener" target="_blank"><Icon name="github" size={18} /> My GitHub profile</a>
+      </div>
+      <div class="card">
+        <h3>See it in practice</h3>
+        <p class="muted">The source code of this website — pages, publication catalogue, dashboards and deployment workflow — is public:</p>
+        <p><a href="https://github.com/muruhukyejacob/muruhukyejacob.github.io" rel="noopener" target="_blank">github.com/muruhukyejacob/muruhukyejacob.github.io</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Graphic design -->
+  <section class="section skill" id="graphic-design">
+    <div class="container">
+      <span class="eyebrow">3 · Graphic design</span>
+      <h2>Graphic design for research communication</h2>
+      <p class="lead-sm">I design visual materials that make research findings and events easy to understand and share, mainly in Canva, PowerPoint and code-generated graphics.</p>
+      <div class="grid grid-3">
+        <div class="kind"><h4>Certificates & event materials</h4><p class="muted">Participation and training certificates, including the Urban Futures community co-design certificates with a systems map on the reverse.</p></div>
+        <div class="kind"><h4>Figures & infographics</h4><p class="muted">Conceptual frameworks, systems maps and photo figures for manuscripts, reports and evidence briefs.</p></div>
+        <div class="kind"><h4>Photo stories & video</h4><p class="muted">Short photo stories and videos for research dissemination, with captions, audio and partner branding.</p></div>
+        <div class="kind"><h4>Presentations</h4><p class="muted">Clear, branded slide decks for client presentations, workshops and lectures.</p></div>
+        <div class="kind"><h4>Social media content</h4><p class="muted">Posts and visuals that share research outputs and events with wider audiences.</p></div>
+        <div class="kind"><h4>Web and dashboard design</h4><p class="muted">Layouts, colour systems and typography for websites and dashboards — including this site.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Novel writing -->
+  <section class="section alt skill" id="novel-writing">
+    <div class="container two">
+      <div>
+        <span class="eyebrow">4 · Novel writing</span>
+        <h2>Teaching research through story</h2>
+        <p>I write fiction as a way of teaching. My research-learning novel, set at the fictional <em>GlobalView University</em>, follows students through the real steps of doing research — choosing a question, collecting data, analysing it and writing it up — with illustrations and short research lessons along the way.</p>
+        <p>Storytelling helps students and early-career researchers remember methods and ethics far better than a list of rules.</p>
+      </div>
+      <div class="card">
+        <h3>Also writing</h3>
+        <ul class="ticks">
+          <li>A course textbook for Intermediate Statistical Methods.</li>
+          <li>Practical handbooks for health and climate researchers (in preparation).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Scientific writing -->
+  <section class="section skill" id="scientific-writing">
+    <div class="container two">
+      <div>
+        <span class="eyebrow">5 · Scientific writing</span>
+        <h2>Scientific writing and publication</h2>
+        <ul class="ticks">
+          <li><strong>Peer-reviewed publication:</strong> eleven research outputs in 2026, two as first author and one as corresponding author.</li>
+          <li><strong>Manuscripts from analysis to acceptance:</strong> methods and results sections, tables and figures, discussion, and point-by-point responses to reviewers.</li>
+          <li><strong>Evidence synthesis:</strong> systematic reviews and registry-based research letters.</li>
+          <li><strong>Reports and proposals:</strong> technical reports, evidence and practitioner briefs, and grant proposal sections.</li>
+          <li><strong>Dissertations and theses:</strong> structuring chapters, writing up analyses and responding to examiners’ comments, for more than 30 Master’s and PhD students.</li>
+        </ul>
+        <a class="btn btn-ghost" href="/research/">See my publications</a>
+      </div>
+      <div class="card">
+        <h3>How I write</h3>
+        <ul class="ticks">
+          <li>Plain, precise language and correct statistical terminology.</li>
+          <li>Every number traceable to the analysis output.</li>
+          <li>Association kept distinct from causation.</li>
+          <li>Accurate, verified references with DOIs.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Driving -->
+  <section class="section alt skill" id="driving">
+    <div class="container two">
+      <div>
+        <span class="eyebrow">6 · Driving</span>
+        <h2>Class B driving permit</h2>
+        <p>I hold a Class B driving permit. For field-based studies this means I can drive myself and small teams to study sites, support field logistics and keep data collection moving in rural and peri-urban areas.</p>
+      </div>
+      <div class="card center"><Icon name="pin" size={40} /><p class="muted" style="margin:.6rem 0 0">Field-ready across Uganda</p></div>
+    </div>
+  </section>
+
+  <!-- 7. Responsible AI -->
+  <section class="section skill" id="responsible-ai">
+    <div class="container two">
+      <div>
+        <span class="eyebrow">7 · Responsible use of AI</span>
+        <h2>Using AI to work faster — without cutting corners</h2>
+        <p>I use AI tools such as ChatGPT, Claude, Gemini, NotebookLM, Consensus and Otter.ai to support research, analysis, writing and teaching. I write and refine prompts for coding, document review and evidence synthesis, and design AI-assisted workflows for organising projects and documents.</p>
+      </div>
+      <div class="card">
+        <h3>My principles</h3>
+        <ul class="ticks">
+          <li><strong>Verify everything:</strong> every AI-assisted script, number and statement is checked independently before it is used.</li>
+          <li><strong>Accurate referencing:</strong> sources are checked against the original; no invented citations.</li>
+          <li><strong>Confidentiality:</strong> participant and client data are protected.</li>
+          <li><strong>Research integrity:</strong> human judgement stays responsible for methods, interpretation and conclusions.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Systems & applications -->
+  <section class="section alt skill" id="systems">
+    <div class="container">
+      <span class="eyebrow">8 · Building systems and applications</span>
+      <h2>Building systems and applications</h2>
+      <p class="lead-sm">I design data and research systems — writing the specifications, building with HTML, JavaScript, PHP, SQL, Python and R, and using AI-assisted coding with independent testing.</p>
+      <div class="grid grid-3">
+        <div class="kind"><span class="tag">Live</span><h4>This professional website</h4><p class="muted">A static website with a searchable publication catalogue, interactive dashboards and automatic deployment through GitHub Actions.</p></div>
+        <div class="kind"><span class="tag">In development</span><h4>B-CHIPS</h4><p class="muted">Bayesian Climate–Health Intelligence and Prediction System: a platform for climate–health statistical analysis and prediction, starting with a web portal.</p></div>
+        <div class="kind"><span class="tag">Built</span><h4>Consultancy website with CMS</h4><p class="muted">A website and content-management system for ASCA Consult with private storage, a PostgreSQL database and admin, staff and client roles.</p></div>
+        <div class="kind"><span class="tag">Data systems</span><h4>Electronic data collection</h4><p class="muted">KoboToolbox / ODK / SurveyCTO tools with validation, plus same-day quality-check and cleaning pipelines in R and Stata.</p></div>
+        <div class="kind"><span class="tag">Automation</span><h4>Excel VBA tools</h4><p class="muted">Macros that automate repetitive data entry, cleaning and reporting tasks.</p></div>
+        <div class="kind"><span class="tag">Dashboards</span><h4>Interactive dashboards</h4><p class="muted">Monitoring and reporting dashboards in HTML, R, Python and Excel — see the examples above.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toolkit -->
+  <section class="section skill" id="toolkit">
+    <div class="container">
+      <span class="eyebrow">Technical toolkit</span>
+      <h2>Software, methods and tools</h2>
+      <div class="grid grid-2" style="margin-top:1.2rem">
+        {skillGroups.map((g) => (
+          <div class="card">
+            <h3>{g.title}</h3>
+            <div>{g.items.map((i) => <span class="tag navy">{i}</span>)}</div>
+          </div>
+        ))}
+      </div>
+      <div class="cta-row">
+        <p><strong>Need one of these skills on your project, research or dissertation?</strong></p>
+        <a class="btn btn-primary" href="/contact/">Get in touch</a>
+      </div>
     </div>
   </section>
 </Base>
-<style>.narrow { max-width: 820px; }</style>
+
+<style>
+  .toc { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: -1.6rem; position: relative; z-index: 2; }
+  .toc a { display: inline-flex; align-items: center; gap: .45rem; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: .45rem .9rem .45rem .5rem; text-decoration: none; color: var(--navy); font-weight: 600; font-size: .9rem; box-shadow: var(--shadow); }
+  .toc a span { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--navy); color: #fff; font-size: .78rem; }
+  .toc a:hover { border-color: var(--navy); }
+  .skill { scroll-margin-top: 110px; }
+  .two { display: grid; grid-template-columns: 1.3fr 1fr; gap: 2rem; align-items: start; }
+  @media (max-width: 900px) { .two { grid-template-columns: 1fr; } }
+  .two > * { min-width: 0; }
+  .skill a { overflow-wrap: anywhere; }
+  .lead-sm { font-size: 1.1rem; color: var(--muted); max-width: 70ch; }
+  .ticks { list-style: none; padding: 0; margin: .4rem 0 1.2rem; }
+  .ticks li { position: relative; padding-left: 1.6rem; margin: .5rem 0; }
+  .ticks li::before { content: '✓'; position: absolute; left: 0; top: 0; color: var(--teal); font-weight: 700; }
+  .how ol { padding-left: 1.2rem; margin: 0; }
+  .how li { margin: .4rem 0; }
+  .mt { margin-top: 2.2rem; }
+  h4 { font-family: var(--serif); color: var(--navy); font-size: 1.08rem; margin: .4rem 0 .3rem; }
+  .fmt .ico { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); }
+  .ex { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .ex img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-bottom: 1px solid var(--line); background: #f2f0ea; }
+  .ex .b { padding: 1.1rem 1.3rem 1.3rem; display: flex; flex-direction: column; gap: .2rem; flex: 1; }
+  .ex .btn { align-self: flex-start; margin-top: auto; }
+  .ex .tag { align-self: flex-start; }
+  .btn.sm { padding: .5rem 1rem; font-size: .9rem; }
+  .kind { background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 1rem 1.2rem; }
+  .alt .kind { background: #fff; }
+  .kind p { margin: 0; }
+  .small { font-size: .9rem; margin-top: 1rem; }
+  .center { text-align: center; color: var(--teal); }
+  .cta-row { margin-top: 2rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; background: var(--accent-soft); border-radius: var(--radius); padding: 1.2rem 1.5rem; }
+  .cta-row p { margin: 0; }
+</style>

@@ -34,7 +34,7 @@ export const nav = [
   { href: '/experience/', label: 'Experience' },
   { href: '/services/', label: 'Services' },
   { href: '/teaching/', label: 'Teaching' },
-  { href: '/skills/', label: 'Skills' },
+  { href: '/skills/', label: 'My Skills' },
   { href: '/cv/', label: 'CV' },
 ];
 

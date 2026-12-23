@@ -1,0 +1,233 @@
+---
+// Example dashboard (synthetic data): household survey field monitoring.
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import data from '../../../data/demo/survey-monitoring.json';
+const districts = Object.keys(data.districts);
+---
+<Base title="Example Dashboard: Survey Field Monitoring" description="Interactive example dashboard by Muruhukye Jacob for monitoring a household survey in the field: progress against target, daily interviews, enumerator performance and data-quality flags (synthetic data).">
+  <section class="dash-hero">
+    <div class="container">
+      <a class="back" href="/skills/#dashboards">← Back to My Skills</a>
+      <span class="eyebrow">Example dashboard · HTML</span>
+      <h1>Household survey field-monitoring dashboard</h1>
+      <p class="lead">The kind of dashboard I build for supervisors during data collection: it answers "Are we on track?", "Who needs support?" and "Which records must be fixed today?"</p>
+      <p class="synthetic"><strong>Example only:</strong> {data.note}</p>
+    </div>
+  </section>
+
+  <section class="section dash-section">
+    <div class="container">
+      <details class="guide card" open>
+        <summary><strong>How to use this dashboard</strong> (6 steps)</summary>
+        <ol>
+          <li><strong>Read the headline tiles first.</strong> They summarise progress, completeness, records to review and average interview length for whatever is currently selected.</li>
+          <li><strong>Choose a district and a period</strong> in the filter row. Every tile, chart and table updates together.</li>
+          <li><strong>Hover over (or tap) the charts</strong> to see exact values for a day or an enumerator.</li>
+          <li><strong>Click an enumerator’s bar</strong> to focus the review table on that person; click it again (or “Clear”) to return to everyone.</li>
+          <li><strong>Work through the data-quality table.</strong> Critical issues (✖) must be fixed before data are accepted; warnings (▲) need a check.</li>
+          <li><strong>Share or keep a copy:</strong> download the filtered records as CSV, print the page, or open the ready-made PDF snapshot.</li>
+        </ol>
+      </details>
+
+      <div class="filters" role="group" aria-label="Dashboard filters">
+        <label>District
+          <select id="f-district"><option value="">All districts</option>{districts.map((d) => <option value={d}>{d}</option>)}</select>
+        </label>
+        <label>Period
+          <select id="f-period"><option value="all">Whole fieldwork ({data.days} days)</option><option value="7">Last 7 days</option></select>
+        </label>
+        <span id="f-enum" class="enum-chip" hidden></span>
+        <div class="actions">
+          <button type="button" class="btn btn-ghost sm" id="dl-csv"><Icon name="download" size={16} /> CSV</button>
+          <button type="button" class="btn btn-ghost sm" onclick="window.print()">Print</button>
+          <a class="btn btn-primary sm" href="/dashboards/Survey_Monitoring_Dashboard_Example.pdf" target="_blank" rel="noopener"><Icon name="download" size={16} /> PDF snapshot</a>
+        </div>
+      </div>
+
+      <div class="kpis" id="kpis" aria-live="polite"></div>
+
+      <div class="grid-charts">
+        <figure class="card chart-card">
+          <figcaption><strong>Interviews per day</strong><span class="muted"> · dashed line = daily pace needed to reach the target</span></figcaption>
+          <div class="chart" id="c-daily"></div>
+          <details class="tableview"><summary>Show as table</summary><div id="t-daily"></div></details>
+        </figure>
+        <figure class="card chart-card">
+          <figcaption><strong>Interviews by enumerator</strong><span class="muted"> · click a bar to focus the review table</span></figcaption>
+          <div class="chart" id="c-enum"></div>
+          <details class="tableview"><summary>Show as table</summary><div id="t-enum"></div></details>
+        </figure>
+      </div>
+
+      <div class="card review">
+        <div class="review-head"><strong>Records to review</strong><span class="muted" id="review-count"></span></div>
+        <div class="table-wrap"><table id="t-flags"><thead><tr><th>Record</th><th>Date</th><th>District</th><th>Enumerator</th><th>Issue</th><th>Severity</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <p class="muted small">Built with HTML, CSS and JavaScript; the same layout can be produced in R (Shiny or R Markdown), Python, Excel or as a PDF report. Source code: <a href="https://github.com/muruhukyejacob/muruhukyejacob.github.io/blob/main/src/pages/skills/dashboards/survey-monitoring.astro" rel="noopener" target="_blank">view on GitHub</a>.</p>
+    </div>
+  </section>
+  <div id="tip" class="tip" role="status" hidden></div>
+  <script type="application/json" id="dash-data" set:html={JSON.stringify(data)} />
+</Base>
+
+<style is:global>
+  .dash-hero { background: linear-gradient(135deg, var(--navy), #1b4b6f); color: #e8eef5; padding: 2.6rem 0 2.2rem; }
+  .dash-hero h1 { color: #fff; font-size: clamp(1.8rem, 3.6vw, 2.6rem); }
+  .dash-hero .lead { color: #c9d6e4; }
+  .dash-hero .eyebrow { color: #f0b85c; }
+  .back { color: #fff; font-size: .92rem; display: inline-block; margin-bottom: 1rem; }
+  .synthetic { background: rgba(255,255,255,.1); border-left: 4px solid #f0b85c; padding: .6rem .9rem; border-radius: 6px; max-width: 70ch; margin: 1rem 0 0; font-size: .95rem; }
+  .dash-section { padding-top: 2rem; }
+  .guide summary { cursor: pointer; }
+  .guide ol { margin: .8rem 0 0; padding-left: 1.3rem; }
+  .guide li { margin: .35rem 0; }
+  .filters { display: flex; flex-wrap: wrap; gap: .8rem 1rem; align-items: end; margin: 1.4rem 0 1rem; }
+  .filters label { display: grid; gap: .25rem; font-size: .85rem; font-weight: 600; color: var(--muted); }
+  .filters select { font: inherit; font-size: .95rem; padding: .5rem .8rem; border: 1px solid #cfd5dc; border-radius: 10px; background: #fff; color: var(--ink); min-width: 190px; }
+  .actions { margin-left: auto; display: flex; gap: .5rem; flex-wrap: wrap; }
+  .btn.sm { padding: .5rem .9rem; font-size: .88rem; }
+  .enum-chip { align-self: center; background: #e6edf5; color: var(--navy); border-radius: 999px; padding: .35rem .8rem; font-size: .88rem; font-weight: 600; }
+  .enum-chip button { border: 0; background: none; color: var(--teal); cursor: pointer; font: inherit; text-decoration: underline; margin-left: .4rem; }
+  .kpis { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); margin-bottom: 1rem; }
+  .kpi { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.2rem; box-shadow: var(--shadow); }
+  .kpi .lbl { font-size: .85rem; color: var(--muted); font-weight: 600; }
+  .kpi .val { font-family: var(--serif); font-size: 2rem; font-weight: 700; color: #191919; line-height: 1.15; margin: .2rem 0; }
+  .kpi .sub { font-size: .85rem; color: var(--muted); }
+  .bar-track { height: 8px; background: #e7e7e7; border-radius: 4px; overflow: hidden; margin-top: .45rem; }
+  .bar-fill { height: 100%; background: #257de0; border-radius: 4px; }
+  .grid-charts { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); }
+  .chart-card { padding: 1.1rem 1.2rem; margin: 0; }
+  .chart-card figcaption { margin: 0 0 .6rem; font-size: .95rem; color: #191919; }
+  .chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .chart .axis { font: 12px var(--sans); fill: #666; }
+  .chart .grid { stroke: #e7e7e7; stroke-width: 1; }
+  .chart .enum-bar { cursor: pointer; }
+  .tableview { margin-top: .6rem; font-size: .9rem; }
+  .tableview summary { cursor: pointer; color: var(--teal); font-weight: 600; }
+  .tableview table, .review table { width: 100%; border-collapse: collapse; font-size: .88rem; margin-top: .5rem; }
+  .tableview th, .tableview td, .review th, .review td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid var(--line); }
+  .review { margin-top: 1rem; }
+  .review-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: .4rem; }
+  .table-wrap { max-height: 380px; overflow: auto; }
+  .review thead th { position: sticky; top: 0; background: #fff; }
+  .review .sev { display: inline-flex; align-items: center; gap: .35rem; font-weight: 600; color: #191919; }
+  .review .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .small { font-size: .88rem; margin-top: 1rem; }
+  .tip { position: fixed; z-index: 90; pointer-events: none; background: #191919; color: #fff; font-size: .85rem; padding: .45rem .65rem; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.2); max-width: 240px; }
+  @media print { .filters .actions, .guide, .tableview, .back { display: none !important; } .dash-hero { background: none; color: #000; } .dash-hero h1, .dash-hero .lead { color: #000; } .table-wrap { max-height: none; } }
+</style>
+
+<script>
+  type Rec = { id: string; date: string; district: string; enumerator: string; complete: boolean; duration: number; issue: string | null; severity: string | null };
+  const D = JSON.parse(document.getElementById('dash-data')!.textContent!);
+  const all: Rec[] = D.records;
+  const SERIES = '#257de0';
+  const SEV: Record<string, { c: string; i: string; l: string }> = { critical: { c: '#dc3c3d', i: '✖', l: 'Critical' }, warning: { c: '#fbb315', i: '▲', l: 'Warning' } };
+  const ns = 'http://www.w3.org/2000/svg';
+  const $ = (id: string) => document.getElementById(id)!;
+  const fD = $('f-district') as HTMLSelectElement, fP = $('f-period') as HTMLSelectElement, chip = $('f-enum'), tip = $('tip');
+  const start = new Date(D.start + 'T00:00:00Z');
+  const dates = Array.from({ length: D.days }, (_, i) => { const d = new Date(start); d.setUTCDate(d.getUTCDate() + i); return d.toISOString().slice(0, 10); });
+  const workDays = dates.filter((d) => new Date(d + 'T00:00:00Z').getUTCDay() !== 0).length;
+  let focusEnum = '';
+  const fmtDate = (s: string) => new Date(s + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+
+  function el(tag: string, attrs: Record<string, any>, parent?: Element) { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, String(attrs[k])); parent?.appendChild(e); return e; }
+  function showTip(ev: MouseEvent | Touch, html: string) { tip.innerHTML = html; tip.hidden = false; const x = Math.min(ev.clientX + 14, innerWidth - 250); tip.style.left = x + 'px'; tip.style.top = ev.clientY + 14 + 'px'; }
+  const hideTip = () => (tip.hidden = true);
+
+  function filtered() {
+    const days = fP.value === 'all' ? dates : dates.slice(-Number(fP.value));
+    const set = new Set(days);
+    const recs = all.filter((r) => (!fD.value || r.district === fD.value) && set.has(r.date));
+    return { days, recs };
+  }
+
+  function kpis(recs: Rec[], days: string[]) {
+    const target = fD.value ? D.targets[fD.value] : Object.values(D.targets as Record<string, number>).reduce((a, b) => a + b, 0);
+    const cumAll = all.filter((r) => !fD.value || r.district === fD.value).length;
+    const pctT = Math.round((cumAll / target) * 100);
+    const comp = recs.length ? (recs.filter((r) => r.complete).length / recs.length) * 100 : 0;
+    const flags = recs.filter((r) => r.issue);
+    const crit = flags.filter((r) => r.severity === 'critical').length;
+    const avg = recs.length ? recs.reduce((a, r) => a + r.duration, 0) / recs.length : 0;
+    const per = fP.value === 'all' ? 'whole fieldwork' : `last ${fP.value} days`;
+    $('kpis').innerHTML = `
+      <div class="kpi"><div class="lbl">Interviews vs target</div><div class="val">${cumAll.toLocaleString()} <span style="font-size:1rem;color:#666">/ ${target}</span></div><div class="sub">${pctT}% of target reached (all days)</div><div class="bar-track" role="img" aria-label="${pctT} percent of target"><div class="bar-fill" style="width:${Math.min(pctT, 100)}%"></div></div></div>
+      <div class="kpi"><div class="lbl">Complete interviews</div><div class="val">${comp.toFixed(1)}%</div><div class="sub">${recs.length.toLocaleString()} interviews · ${per}</div></div>
+      <div class="kpi"><div class="lbl">Records to review</div><div class="val">${flags.length}</div><div class="sub"><span style="color:#dc3c3d">✖</span> ${crit} critical · <span style="color:#b07c00">▲</span> ${flags.length - crit} warnings</div></div>
+      <div class="kpi"><div class="lbl">Average interview length</div><div class="val">${avg.toFixed(0)} min</div><div class="sub">Interviews under 15 min are flagged</div></div>`;
+  }
+
+  function daily(recs: Rec[], days: string[]) {
+    const counts = days.map((d) => recs.filter((r) => r.date === d).length);
+    const target = fD.value ? D.targets[fD.value] : Object.values(D.targets as Record<string, number>).reduce((a, b) => a + b, 0);
+    const pace = target / workDays;
+    const W = 560, H = 250, m = { l: 36, r: 12, t: 12, b: 30 };
+    const max = Math.max(pace, ...counts) * 1.15;
+    const x = (i: number) => m.l + (days.length === 1 ? 0 : (i * (W - m.l - m.r)) / (days.length - 1));
+    const y = (v: number) => H - m.b - (v / max) * (H - m.t - m.b);
+    const box = $('c-daily'); box.innerHTML = '';
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Line chart of interviews per day' }, box);
+    const step = max > 60 ? 20 : max > 30 ? 10 : 5;
+    for (let v = 0; v <= max; v += step) { el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: 'grid' }, svg); const t = el('text', { x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end', class: 'axis' }, svg); t.textContent = String(v); }
+    const every = Math.ceil(days.length / 7);
+    days.forEach((d, i) => { if (i % every === 0 || i === days.length - 1) { const t = el('text', { x: x(i), y: H - 8, 'text-anchor': 'middle', class: 'axis' }, svg); t.textContent = fmtDate(d); } });
+    el('line', { x1: m.l, x2: W - m.r, y1: y(pace), y2: y(pace), stroke: '#666', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+    const pl = el('text', { x: W - m.r, y: y(pace) - 6, 'text-anchor': 'end', class: 'axis' }, svg); pl.textContent = `Target pace ${pace.toFixed(1)}/day`;
+    el('polyline', { points: counts.map((c, i) => `${x(i)},${y(c)}`).join(' '), fill: 'none', stroke: SERIES, 'stroke-width': 2, 'stroke-linejoin': 'round' }, svg);
+    const cross = el('line', { y1: m.t, y2: H - m.b, stroke: '#191919', 'stroke-width': 1, opacity: 0 }, svg);
+    const dot = el('circle', { r: 5, fill: SERIES, stroke: '#fff', 'stroke-width': 2, opacity: 0 }, svg);
+    const hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'transparent' }, svg);
+    const move = (ev: MouseEvent) => {
+      const r = (svg as SVGSVGElement).getBoundingClientRect(); const px = ((ev.clientX - r.left) / r.width) * W;
+      const i = Math.max(0, Math.min(days.length - 1, Math.round(((px - m.l) / (W - m.l - m.r)) * (days.length - 1))));
+      cross.setAttribute('x1', String(x(i))); cross.setAttribute('x2', String(x(i))); cross.setAttribute('opacity', '.35');
+      dot.setAttribute('cx', String(x(i))); dot.setAttribute('cy', String(y(counts[i]))); dot.setAttribute('opacity', '1');
+      const sun = new Date(days[i] + 'T00:00:00Z').getUTCDay() === 0;
+      showTip(ev, `<strong>${fmtDate(days[i])}</strong><br>${counts[i]} interviews${sun ? ' (Sunday — rest day)' : ''}`);
+    };
+    hit.addEventListener('mousemove', move as any); hit.addEventListener('mouseleave', () => { hideTip(); cross.setAttribute('opacity', '0'); dot.setAttribute('opacity', '0'); });
+    $('t-daily').innerHTML = `<table><thead><tr><th>Date</th><th>Interviews</th></tr></thead><tbody>${days.map((d, i) => `<tr><td>${fmtDate(d)}</td><td>${counts[i]}</td></tr>`).join('')}</tbody></table>`;
+  }
+
+  function byEnum(recs: Rec[]) {
+    const ens: string[] = fD.value ? D.districts[fD.value] : Object.values(D.districts as Record<string, string[]>).flat();
+    const rows = ens.map((e) => { const rs = recs.filter((r) => r.enumerator === e); return { e, n: rs.length, f: rs.filter((r) => r.issue).length, d: all.find((r) => r.enumerator === e)?.district ?? '' }; }).sort((a, b) => b.n - a.n);
+    const W = 560, rowH = 26, m = { l: 48, r: 70, t: 6, b: 6 }, H = m.t + m.b + rows.length * rowH;
+    const max = Math.max(1, ...rows.map((r) => r.n));
+    const box = $('c-enum'); box.innerHTML = '';
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Bar chart of interviews by enumerator' }, box);
+    rows.forEach((r, i) => {
+      const yy = m.t + i * rowH, w = Math.max(2, (r.n / max) * (W - m.l - m.r));
+      const g = el('g', { class: 'enum-bar', tabindex: 0, role: 'button', 'aria-label': `${r.e}: ${r.n} interviews, ${r.f} flagged. Press to focus the review table.` }, svg);
+      el('rect', { x: 0, y: yy, width: W, height: rowH, fill: 'transparent' }, g);
+      const t = el('text', { x: m.l - 8, y: yy + rowH / 2 + 4, 'text-anchor': 'end', class: 'axis' }, g); t.textContent = r.e;
+      el('rect', { x: m.l, y: yy + 5, width: w, height: rowH - 10, rx: 4, fill: SERIES, opacity: focusEnum && focusEnum !== r.e ? 0.35 : 1 }, g);
+      const v = el('text', { x: m.l + w + 6, y: yy + rowH / 2 + 4, class: 'axis', fill: '#191919' }, g); v.textContent = `${r.n}${r.f ? ` · ${r.f}⚑` : ''}`;
+      g.addEventListener('mousemove', (ev) => showTip(ev as MouseEvent, `<strong>${r.e}</strong> (${r.d})<br>${r.n} interviews<br>${r.f} record(s) to review`));
+      g.addEventListener('mouseleave', hideTip);
+      const toggle = () => { focusEnum = focusEnum === r.e ? '' : r.e; render(); };
+      g.addEventListener('click', toggle); g.addEventListener('keydown', (ev) => { if ((ev as KeyboardEvent).key === 'Enter' || (ev as KeyboardEvent).key === ' ') { ev.preventDefault(); toggle(); } });
+    });
+    $('t-enum').innerHTML = `<table><thead><tr><th>Enumerator</th><th>District</th><th>Interviews</th><th>To review</th></tr></thead><tbody>${rows.map((r) => `<tr><td>${r.e}</td><td>${r.d}</td><td>${r.n}</td><td>${r.f}</td></tr>`).join('')}</tbody></table>`;
+  }
+
+  function flags(recs: Rec[]) {
+    const rows = recs.filter((r) => r.issue && (!focusEnum || r.enumerator === focusEnum)).sort((a, b) => (a.severity === b.severity ? b.date.localeCompare(a.date) : a.severity === 'critical' ? -1 : 1));
+    $('review-count').textContent = `${rows.length} record(s)${focusEnum ? ` for ${focusEnum}` : ''}`;
+    ($('t-flags').querySelector('tbody') as HTMLElement).innerHTML = rows.length ? rows.map((r) => { const s = SEV[r.severity!]; return `<tr><td>${r.id}</td><td>${fmtDate(r.date)}</td><td>${r.district}</td><td>${r.enumerator}</td><td>${r.issue}</td><td><span class="sev"><span class="dot" style="background:${s.c}"></span>${s.i} ${s.l}</span></td></tr>`; }).join('') : '<tr><td colspan="6">No records need review for this selection.</td></tr>';
+    if (focusEnum) { chip.hidden = false; chip.innerHTML = `Focused on ${focusEnum}<button type="button" id="clear-enum">Clear</button>`; $('clear-enum').addEventListener('click', () => { focusEnum = ''; render(); }); } else chip.hidden = true;
+  }
+
+  function render() { const { days, recs } = filtered(); if (focusEnum && !recs.some((r) => r.enumerator === focusEnum) && fD.value && !D.districts[fD.value].includes(focusEnum)) focusEnum = ''; kpis(recs, days); daily(recs, days); byEnum(recs); flags(recs); }
+  fD.addEventListener('change', render); fP.addEventListener('change', render);
+  $('dl-csv').addEventListener('click', () => {
+    const { recs } = filtered(); const head = 'record_id,date,district,enumerator,complete,duration_min,issue,severity';
+    const body = recs.map((r) => [r.id, r.date, r.district, r.enumerator, r.complete, r.duration, r.issue ?? '', r.severity ?? ''].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','));
+    const blob = new Blob(['# Synthetic demonstration data\n' + [head, ...body].join('\n')], { type: 'text/csv' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'survey_monitoring_example.csv'; a.click(); URL.revokeObjectURL(a.href);
+  });
+  render();
+</script>
