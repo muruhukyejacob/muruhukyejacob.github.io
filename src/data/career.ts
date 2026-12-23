@@ -9,7 +9,7 @@ export const experience = [
     points: [
       'Leads statistical analysis for climate, health, migration and nature-based-solutions studies in R, Stata and Python, from the analysis plan through to tables, figures and interpretation.',
       'Kampala–Kasese floods and health study: cleaned and harmonised the household dataset and modelled flood exposure and severity against health outcomes using Firth logistic, multivariate probit and modified Poisson regression.',
-      'Kafu catchment nature-based solutions survey (Hoima): analysed community participation in, and financing of, nature-based solutions with modified Poisson regression and robust standard errors, and prepared objective-based results; contributed to a Kafu–Rwizi comparative analysis.',
+      'Kafu catchment nature-based solutions survey (Hoima): analysed community participation in, and financing of, nature-based solutions with modified Poisson regression and robust standard errors, and prepared objective-based results; contributed to a Kafu–Rwizi comparative analysis, collaborates on manuscripts from the study and supports students carrying out research with its data.',
       'Designs, deploys and administers KoboToolbox/ODK questionnaires with skip logic, constraints and real-time validation; manages the project Kobo account and pretests tools with field teams.',
       'Runs same-day quality checks on incoming submissions, resolves discrepancies with enumerators, and keeps documented, version-controlled cleaning scripts with a full audit trail.',
       'Applies regression, propensity score matching and difference-in-differences; prepares cleaned datasets, do-files, analysis briefs, technical reports, manuscripts and grant proposal sections.',
@@ -21,7 +21,7 @@ export const experience = [
     place: 'Kampala',
     period: 'May 2025 – present',
     points: [
-      'Coordinates and supervises field data capture across Kampala, Wakiso, Kasese and Hoima, tracking submissions against field schedules and escalating bottlenecks.',
+      'Coordinates and supervises field data capture across Kampala, Wakiso and Kasese, tracking submissions against field schedules and escalating bottlenecks.',
       'Urban Futures programme in four Kampala informal settlements (Makerere Kivulu, Acholi Quarters, Bwaise and Kikubamutwe): analysed key informant interview and focus group transcripts and about 700 photovoice entries in NVivo, building codebooks and evidence matrices.',
       'Contributes to statistical reports, manuscripts, photo stories and other knowledge products on flooding, waste, heat, housing and health in informal settlements.',
       'Facilitates community co-design and systems-mapping workshops — including the Acholi Quarters workshop on waste, drainage and power, and later workshops on a composite Kampala systems map and impact pathways — and writes the workshop reports.',
