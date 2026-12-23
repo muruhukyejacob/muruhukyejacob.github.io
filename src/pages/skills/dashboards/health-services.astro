@@ -1,0 +1,294 @@
+---
+// Example dashboard (synthetic data): maternal and child health service delivery in a fictional programme.
+import Base from '../../../layouts/Base.astro';
+import Icon from '../../../components/Icon.astro';
+import data from '../../../data/demo/health-services.json';
+---
+<Base title="Example Dashboard: Maternal and Child Health Services" description="Interactive example dashboard by Muruhukye Jacob tracking antenatal care, facility deliveries, immunisation, reporting timeliness and medicine stock-outs across a fictional district health programme (synthetic data).">
+  <section class="dash-hero">
+    <div class="container">
+      <a class="back" href="/skills/#dashboards">← Back to My Skills</a>
+      <span class="eyebrow">Example dashboard · HTML</span>
+      <h1>Maternal and child health services dashboard 2026</h1>
+      <p class="lead">A performance dashboard for a district health programme: are mothers and children receiving key services, which districts and facilities are falling behind, and where are data and supplies weak?</p>
+      <p class="synthetic"><strong>Example only:</strong> {data.note}</p>
+    </div>
+  </section>
+
+  <section class="section dash-section">
+    <div class="container">
+      <details class="guide card">
+        <summary><strong>How to use this dashboard</strong> (5 steps)</summary>
+        <ol>
+          <li><strong>Start with the headline tiles.</strong> Each shows coverage for the current selection against the programme target.</li>
+          <li><strong>Filter by district and period.</strong> Every tile, chart and table updates together.</li>
+          <li><strong>Hover over or tap the charts</strong> for exact values; switch the indicator in the district chart, and click a district’s bar to focus on it.</li>
+          <li><strong>Use the stock-out map</strong> to spot facilities with repeated shortages; darker cells mean more days out of stock.</li>
+          <li><strong>Check the facility table</strong> for the facilities that need support, then download the filtered data as CSV or print the page.</li>
+        </ol>
+      </details>
+
+      <div class="filters" role="group" aria-label="Dashboard filters">
+        <label>District
+          <select id="f-district"><option value="">All districts</option>{data.districts.map((d) => <option value={d}>{d}</option>)}</select>
+        </label>
+        <label>Period
+          <select id="f-period">
+            <option value="all">January – December 2026</option>
+            <option value="q1">Quarter 1 (Jan – Mar)</option><option value="q2">Quarter 2 (Apr – Jun)</option>
+            <option value="q3">Quarter 3 (Jul – Sep)</option><option value="q4">Quarter 4 (Oct – Dec)</option>
+          </select>
+        </label>
+        <div class="actions">
+          <button type="button" class="btn btn-ghost sm" id="dl-csv"><Icon name="download" size={16} /> CSV</button>
+          <button type="button" class="btn btn-ghost sm" onclick="window.print()">Print</button>
+        </div>
+      </div>
+
+      <div class="kpis" id="kpis" aria-live="polite"></div>
+
+      <div class="grid-charts">
+        <figure class="card chart-card">
+          <figcaption><strong>Monthly service coverage</strong><span class="muted"> · % of expected pregnancies or infants</span></figcaption>
+          <div class="legend" id="lg-trend"></div>
+          <div class="chart" id="c-trend"></div>
+          <details class="tableview"><summary>Show as table</summary><div id="t-trend"></div></details>
+        </figure>
+        <figure class="card chart-card">
+          <figcaption class="cap-row"><span><strong>Coverage by district</strong><span class="muted"> · dashed line = target</span></span>
+            <select id="f-ind" aria-label="Indicator for the district chart">
+              <option value="anc4">Four or more ANC visits</option>
+              <option value="facility_deliveries">Facility deliveries</option>
+              <option value="penta3">Penta3 immunisation</option>
+              <option value="report_on_time">On-time reporting</option>
+            </select>
+          </figcaption>
+          <div class="chart" id="c-district"></div>
+          <details class="tableview"><summary>Show as table</summary><div id="t-district"></div></details>
+        </figure>
+      </div>
+
+      <figure class="card chart-card wide">
+        <figcaption><strong>Stock-out days of essential maternal medicines</strong><span class="muted"> · by facility and month</span></figcaption>
+        <div class="heat-legend" id="lg-heat"></div>
+        <div class="chart heat-scroll" id="c-heat"></div>
+        <details class="tableview"><summary>Show as table</summary><div id="t-heat"></div></details>
+      </figure>
+
+      <div class="card review">
+        <div class="review-head"><strong>Facility performance</strong><span class="muted" id="fac-count"></span></div>
+        <div class="table-wrap"><table id="t-fac"><thead><tr><th>Facility</th><th>District</th><th>ANC4</th><th>Deliveries</th><th>Penta3</th><th>On-time reports</th><th>Stock-out days</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+      </div>
+      <p class="muted small">Built with HTML, CSS and JavaScript; the same layout can be produced in R (Shiny or Quarto), Python, Power BI, Excel or as a PDF report.</p>
+    </div>
+  </section>
+  <div id="tip" class="tip" role="status" hidden></div>
+  <script type="application/json" id="dash-data" set:html={JSON.stringify(data)} />
+</Base>
+
+<style is:global>
+  .dash-hero { background: linear-gradient(135deg, var(--navy), #1b4b6f); color: #e8eef5; padding: 2.2rem 0 2rem; }
+  .dash-hero h1 { color: #fff; font-size: clamp(1.7rem, 3.4vw, 2.4rem); }
+  .dash-hero .lead { color: #c9d6e4; max-width: 70ch; }
+  .dash-hero .eyebrow { color: #f0b85c; }
+  .back { color: #fff; font-size: .92rem; display: block; width: max-content; margin-bottom: .8rem; }
+  .synthetic { background: rgba(255,255,255,.1); border-left: 4px solid #f0b85c; padding: .6rem .9rem; border-radius: 6px; max-width: 70ch; margin: 1rem 0 0; font-size: .95rem; }
+  .dash-section { padding-top: 2rem; }
+  .guide summary { cursor: pointer; }
+  .guide ol { margin: .8rem 0 0; padding-left: 1.3rem; } .guide li { margin: .35rem 0; }
+  .filters { display: flex; flex-wrap: wrap; gap: .8rem 1rem; align-items: end; margin: 1.4rem 0 1rem; }
+  .filters label { display: grid; gap: .25rem; font-size: .85rem; font-weight: 600; color: var(--muted); }
+  .filters select, .cap-row select { font: inherit; font-size: .95rem; padding: .5rem .8rem; border: 1px solid #cfd5dc; border-radius: 10px; background: #fff; color: var(--ink); min-width: 190px; }
+  .cap-row select { font-size: .85rem; padding: .35rem .6rem; min-width: 0; }
+  .actions { margin-left: auto; display: flex; gap: .5rem; flex-wrap: wrap; }
+  .btn.sm { padding: .5rem .9rem; font-size: .88rem; }
+  .kpis { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin-bottom: 1rem; }
+  .kpi { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 1rem 1.2rem; box-shadow: var(--shadow); }
+  .kpi .lbl { font-size: .85rem; color: var(--muted); font-weight: 600; }
+  .kpi .val { font-family: var(--serif); font-size: 2rem; font-weight: 700; color: #191919; line-height: 1.15; margin: .2rem 0; }
+  .kpi .sub { font-size: .85rem; color: var(--muted); }
+  .kpi .st { display: inline-flex; gap: .3rem; align-items: center; font-weight: 600; color: #191919; }
+  .bar-track { position: relative; height: 8px; background: #e7e7e7; border-radius: 4px; margin-top: .45rem; }
+  .bar-fill { height: 100%; background: #257de0; border-radius: 4px; }
+  .bar-target { position: absolute; top: -3px; width: 2px; height: 14px; background: #191919; }
+  .grid-charts { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr)); }
+  .chart-card { padding: 1.1rem 1.2rem; margin: 0; }
+  .chart-card.wide { margin-top: 1rem; }
+  .chart-card figcaption { margin: 0 0 .6rem; font-size: .95rem; color: #191919; }
+  .cap-row { display: flex; justify-content: space-between; gap: .6rem; flex-wrap: wrap; align-items: center; }
+  .legend, .heat-legend { display: flex; gap: .4rem 1rem; flex-wrap: wrap; font-size: .85rem; color: #191919; margin-bottom: .4rem; align-items: center; }
+  .legend i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; margin-right: .35rem; vertical-align: middle; }
+  .heat-legend i { display: inline-block; width: 22px; height: 12px; border-radius: 3px; margin-right: .3rem; vertical-align: middle; }
+  .chart svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .heat-scroll { overflow-x: auto; } .heat-scroll svg { min-width: 720px; }
+  .chart .axis { font: 12px var(--sans); fill: #666; }
+  .chart .lbl-ink { font: 12px var(--sans); fill: #191919; }
+  .chart .grid { stroke: #e7e7e7; stroke-width: 1; }
+  .chart .dbar { cursor: pointer; }
+  .tableview { margin-top: .6rem; font-size: .9rem; }
+  .tableview summary { cursor: pointer; color: var(--teal); font-weight: 600; }
+  .tableview table, .review table { width: 100%; border-collapse: collapse; font-size: .88rem; margin-top: .5rem; }
+  .tableview th, .tableview td, .review th, .review td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid var(--line); }
+  .review td:nth-child(n+3):not(:last-child), .review th:nth-child(n+3):not(:last-child) { text-align: right; font-variant-numeric: tabular-nums; }
+  .review { margin-top: 1rem; }
+  .review-head { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: .4rem; }
+  .table-wrap { max-height: 420px; overflow: auto; }
+  .review thead th { position: sticky; top: 0; background: #fff; }
+  .sev { display: inline-flex; align-items: center; gap: .35rem; font-weight: 600; color: #191919; white-space: nowrap; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+  .small { font-size: .88rem; margin-top: 1rem; }
+  .tip { position: fixed; z-index: 90; pointer-events: none; background: #191919; color: #fff; font-size: .85rem; padding: .45rem .65rem; border-radius: 8px; box-shadow: 0 6px 18px rgba(0,0,0,.2); max-width: 260px; }
+  @media print { .filters .actions, .guide, .tableview, .back { display: none !important; } .dash-hero { background: none; color: #000; } .dash-hero h1, .dash-hero .lead { color: #000; } .table-wrap { max-height: none; } }
+</style>
+
+<script>
+  type Row = { month: string; district: string; facility: string; expected_pregnancies: number; anc1: number; anc4: number; facility_deliveries: number; under1_target: number; penta3: number; report_on_time: boolean; stockout_days: number };
+  const D = JSON.parse(document.getElementById('dash-data')!.textContent!);
+  const ALL: Row[] = D.rows; const T = D.targets;
+  const ns = 'http://www.w3.org/2000/svg';
+  const $ = (id: string) => document.getElementById(id)!;
+  const fD = $('f-district') as HTMLSelectElement, fP = $('f-period') as HTMLSelectElement, fI = $('f-ind') as HTMLSelectElement, tip = $('tip');
+  const SER = { anc4: '#257de0', facility_deliveries: '#f47230', penta3: '#00b894' } as Record<string, string>;
+  const NAME: Record<string, string> = { anc4: 'Four or more ANC visits', facility_deliveries: 'Facility deliveries', penta3: 'Penta3 immunisation', report_on_time: 'On-time reporting' };
+  const SHORT: Record<string, string> = { anc4: 'ANC4', facility_deliveries: 'Deliveries', penta3: 'Penta3' };
+  const SEQ = ['#f3f3f3', '#cce3fd', '#84b9f3', '#338ced', '#1b64be', '#0e3d7e'];
+  const STATUS = { good: { c: '#0aac23', i: '●', l: 'On track' }, warning: { c: '#fbb315', i: '▲', l: 'Watch' }, critical: { c: '#dc3c3d', i: '✖', l: 'Needs support' } };
+  const Q: Record<string, string[]> = { all: D.months, q1: D.months.slice(0, 3), q2: D.months.slice(3, 6), q3: D.months.slice(6, 9), q4: D.months.slice(9) };
+  const mName = (m: string) => new Date(m + '-01T00:00:00Z').toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' });
+  const pct = (v: number) => v.toFixed(1) + '%';
+
+  function el(tag: string, attrs: Record<string, any>, parent?: Element) { const e = document.createElementNS(ns, tag); for (const k in attrs) e.setAttribute(k, String(attrs[k])); parent?.appendChild(e); return e; }
+  function txt(parent: Element, x: number, y: number, s: string, cls = 'axis', anchor = 'start') { const t = el('text', { x, y, class: cls, 'text-anchor': anchor }, parent); t.textContent = s; return t; }
+  function showTip(ev: MouseEvent, html: string) { tip.innerHTML = html; tip.hidden = false; tip.style.left = Math.min(ev.clientX + 14, innerWidth - 270) + 'px'; tip.style.top = ev.clientY + 14 + 'px'; }
+  const hideTip = () => (tip.hidden = true);
+
+  function cov(rows: Row[], k: string) {
+    if (!rows.length) return 0;
+    if (k === 'report_on_time') return (100 * rows.filter((r) => r.report_on_time).length) / rows.length;
+    const den = k === 'penta3' ? 'under1_target' : 'expected_pregnancies';
+    return (100 * rows.reduce((a, r) => a + (r as any)[k], 0)) / rows.reduce((a, r) => a + (r as any)[den], 0);
+  }
+  const sel = () => { const ms = new Set(Q[fP.value]); return ALL.filter((r) => ms.has(r.month) && (!fD.value || r.district === fD.value)); };
+
+  function kpis(rows: Row[]) {
+    const tile = (k: string) => {
+      const v = cov(rows, k), t = T[k], s = v >= t ? STATUS.good : v >= t - 10 ? STATUS.warning : STATUS.critical;
+      return `<div class="kpi"><div class="lbl">${NAME[k]}</div><div class="val">${pct(v)}</div><div class="sub">Target ${t}% · <span class="st"><span style="color:${s.c}">${s.i}</span>${s.l}</span></div><div class="bar-track" role="img" aria-label="${v.toFixed(0)} percent against a target of ${t} percent"><div class="bar-fill" style="width:${Math.min(v, 100)}%"></div><div class="bar-target" style="left:${t}%"></div></div></div>`;
+    };
+    const facs = facRows(rows); const need = facs.filter((f) => f.status === 'critical').length;
+    const stock = rows.reduce((a, r) => a + r.stockout_days, 0);
+    $('kpis').innerHTML = ['anc4', 'facility_deliveries', 'penta3', 'report_on_time'].map(tile).join('') +
+      `<div class="kpi"><div class="lbl">Facilities needing support</div><div class="val">${need} <span style="font-size:1rem;color:#666">/ ${facs.length}</span></div><div class="sub">${stock.toLocaleString('en-GB')} stock-out days in the period</div></div>`;
+  }
+
+  function trend() {
+    const rows = ALL.filter((r) => !fD.value || r.district === fD.value);
+    const months: string[] = D.months, active = new Set(Q[fP.value]);
+    const keys = ['anc4', 'facility_deliveries', 'penta3'];
+    const vals = keys.map((k) => months.map((m) => cov(rows.filter((r) => r.month === m), k)));
+    const W = 560, H = 260, m = { l: 36, r: 78, t: 12, b: 28 };
+    const lo = 40, hi = 110;
+    const x = (i: number) => m.l + (i * (W - m.l - m.r)) / (months.length - 1);
+    const y = (v: number) => H - m.b - ((Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo)) * (H - m.t - m.b);
+    const box = $('c-trend'); box.innerHTML = '';
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Line chart of monthly coverage for ANC4, facility deliveries and Penta3' }, box);
+    if (fP.value !== 'all') { const i0 = months.indexOf(Q[fP.value][0]); el('rect', { x: x(i0) - 8, y: m.t, width: x(i0 + 2) - x(i0) + 16, height: H - m.t - m.b, fill: '#f3f6f9' }, svg); }
+    for (let v = lo; v <= hi; v += 10) { el('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), class: 'grid' }, svg); txt(svg, m.l - 6, y(v) + 4, v + '%', 'axis', 'end'); }
+    months.forEach((mm, i) => txt(svg, x(i), H - 8, mName(mm), 'axis', 'middle'));
+    keys.forEach((k, j) => {
+      el('polyline', { points: vals[j].map((v, i) => `${x(i)},${y(v)}`).join(' '), fill: 'none', stroke: SER[k], 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+    });
+    // direct end labels, nudged apart
+    const ends = keys.map((k, j) => ({ k, y: y(vals[j][11]) })).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ends.length; i++) if (ends[i].y - ends[i - 1].y < 14) ends[i].y = ends[i - 1].y + 14;
+    ends.forEach((e) => txt(svg, W - m.r + 8, e.y + 4, SHORT[e.k], 'lbl-ink'));
+    $('lg-trend').innerHTML = keys.map((k) => `<span><i style="background:${SER[k]}"></i>${NAME[k]}</span>`).join('');
+    const cross = el('line', { y1: m.t, y2: H - m.b, stroke: '#191919', 'stroke-width': 1, opacity: 0 }, svg);
+    const dots = keys.map((k) => el('circle', { r: 5, fill: SER[k], stroke: '#fff', 'stroke-width': 2, opacity: 0 }, svg));
+    const hit = el('rect', { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: 'transparent' }, svg);
+    hit.addEventListener('mousemove', (ev: any) => {
+      const r = (svg as SVGSVGElement).getBoundingClientRect(), px = ((ev.clientX - r.left) / r.width) * W;
+      const i = Math.max(0, Math.min(11, Math.round(((px - m.l) / (W - m.l - m.r)) * 11)));
+      cross.setAttribute('x1', String(x(i))); cross.setAttribute('x2', String(x(i))); cross.setAttribute('opacity', '.35');
+      dots.forEach((d, j) => { d.setAttribute('cx', String(x(i))); d.setAttribute('cy', String(y(vals[j][i]))); d.setAttribute('opacity', '1'); });
+      showTip(ev, `<strong>${new Date(months[i] + '-01T00:00:00Z').toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })}</strong>${active.has(months[i]) ? '' : ' (outside selected period)'}<br>` + keys.map((k, j) => `<span style="color:${SER[k]}">━</span> ${SHORT[k]}: ${pct(vals[j][i])}`).join('<br>'));
+    });
+    hit.addEventListener('mouseleave', () => { hideTip(); cross.setAttribute('opacity', '0'); dots.forEach((d) => d.setAttribute('opacity', '0')); });
+    $('t-trend').innerHTML = `<table><thead><tr><th>Month</th>${keys.map((k) => `<th>${SHORT[k]}</th>`).join('')}</tr></thead><tbody>${months.map((mm, i) => `<tr><td>${mName(mm)}</td>${keys.map((_, j) => `<td>${pct(vals[j][i])}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  }
+
+  function byDistrict() {
+    const k = fI.value, t = T[k], ms = new Set(Q[fP.value]);
+    const rows = D.districts.map((d: string) => ({ d, v: cov(ALL.filter((r) => r.district === d && ms.has(r.month)), k) })).sort((a: any, b: any) => b.v - a.v);
+    const W = 560, rowH = 38, m = { l: 86, r: 56, t: 8, b: 26 }, H = m.t + m.b + rows.length * rowH;
+    const max = 110, xs = (v: number) => m.l + (Math.min(v, max) / max) * (W - m.l - m.r);
+    const box = $('c-district'); box.innerHTML = '';
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `Bar chart of ${NAME[k]} by district` }, box);
+    for (let v = 0; v <= 100; v += 25) { el('line', { x1: xs(v), x2: xs(v), y1: m.t, y2: H - m.b, class: 'grid' }, svg); txt(svg, xs(v), H - 8, v + '%', 'axis', 'middle'); }
+    rows.forEach((r: any, i: number) => {
+      const yy = m.t + i * rowH, dim = fD.value && fD.value !== r.d;
+      const g = el('g', { class: 'dbar', tabindex: 0, role: 'button', 'aria-label': `${r.d}: ${pct(r.v)}. Press to focus on this district.` }, svg);
+      el('rect', { x: 0, y: yy, width: W, height: rowH, fill: 'transparent' }, g);
+      txt(g, m.l - 8, yy + rowH / 2 + 4, r.d, 'lbl-ink', 'end');
+      el('rect', { x: m.l, y: yy + 8, width: Math.max(2, xs(r.v) - m.l), height: rowH - 16, rx: 4, fill: '#257de0', opacity: dim ? 0.3 : 1 }, g);
+      txt(g, xs(r.v) + 6, yy + rowH / 2 + 4, pct(r.v), 'lbl-ink');
+      g.addEventListener('mousemove', (ev) => showTip(ev as MouseEvent, `<strong>${r.d}</strong><br>${NAME[k]}: ${pct(r.v)}<br>Target ${t}% · ${r.v >= t ? 'met' : `${(t - r.v).toFixed(1)} points below`}`));
+      g.addEventListener('mouseleave', hideTip);
+      const go = () => { fD.value = fD.value === r.d ? '' : r.d; hideTip(); render(); };
+      g.addEventListener('click', go); g.addEventListener('keydown', (ev) => { const e = ev as KeyboardEvent; if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+    });
+    el('line', { x1: xs(t), x2: xs(t), y1: m.t - 4, y2: H - m.b, stroke: '#191919', 'stroke-width': 1.5, 'stroke-dasharray': '5 4' }, svg);
+    txt(svg, xs(t) + 4, m.t + 4, `Target ${t}%`, 'axis');
+    $('t-district').innerHTML = `<table><thead><tr><th>District</th><th>${NAME[k]}</th></tr></thead><tbody>${rows.map((r: any) => `<tr><td>${r.d}</td><td>${pct(r.v)}</td></tr>`).join('')}</tbody></table>`;
+  }
+
+  function heat() {
+    const facs = D.facilities.filter((f: any) => !fD.value || f.district === fD.value);
+    const months: string[] = D.months, active = new Set(Q[fP.value]);
+    const bin = (v: number) => (v === 0 ? 0 : v <= 2 ? 1 : v <= 5 ? 2 : v <= 10 ? 3 : v <= 15 ? 4 : 5);
+    const bins = ['0', '1–2', '3–5', '6–10', '11–15', '16+'];
+    const W = 1040, cw = (W - 160) / 12, ch = 20, m = { l: 160, t: 6, b: 24 }, H = m.t + m.b + facs.length * (ch + 2);
+    const box = $('c-heat'); box.innerHTML = '';
+    const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Heatmap of stock-out days by facility and month' }, box);
+    facs.forEach((f: any, i: number) => {
+      const yy = m.t + i * (ch + 2);
+      txt(svg, m.l - 8, yy + ch / 2 + 4, f.facility, 'lbl-ink', 'end');
+      months.forEach((mm, j) => {
+        const r = ALL.find((x) => x.facility === f.facility && x.month === mm)!;
+        const c = el('rect', { x: m.l + j * cw + 1, y: yy, width: cw - 2, height: ch, rx: 3, fill: SEQ[bin(r.stockout_days)], opacity: active.has(mm) ? 1 : 0.35 }, svg);
+        c.addEventListener('mousemove', (ev) => showTip(ev as MouseEvent, `<strong>${f.facility}</strong><br>${new Date(mm + '-01T00:00:00Z').toLocaleDateString('en-GB', { month: 'long', timeZone: 'UTC' })}: ${r.stockout_days} stock-out day${r.stockout_days === 1 ? '' : 's'}`));
+        c.addEventListener('mouseleave', hideTip);
+      });
+    });
+    months.forEach((mm, j) => txt(svg, m.l + j * cw + cw / 2, H - 8, mName(mm), 'axis', 'middle'));
+    $('lg-heat').innerHTML = 'Stock-out days: ' + bins.map((b, i) => `<span><i style="background:${SEQ[i]};${i === 0 ? 'border:1px solid #ddd' : ''}"></i>${b}</span>`).join('');
+    $('t-heat').innerHTML = `<div style="overflow:auto"><table><thead><tr><th>Facility</th>${months.map((mm) => `<th>${mName(mm)}</th>`).join('')}</tr></thead><tbody>${facs.map((f: any) => `<tr><td>${f.facility}</td>${months.map((mm) => `<td>${ALL.find((x) => x.facility === f.facility && x.month === mm)!.stockout_days}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
+
+  function facRows(rows: Row[]) {
+    const names = [...new Set(rows.map((r) => r.facility))];
+    return names.map((n) => {
+      const rs = rows.filter((r) => r.facility === n);
+      const v = { anc4: cov(rs, 'anc4'), del: cov(rs, 'facility_deliveries'), p3: cov(rs, 'penta3'), rep: cov(rs, 'report_on_time'), so: rs.reduce((a, r) => a + r.stockout_days, 0) };
+      const gaps = [T.anc4 - v.anc4, T.facility_deliveries - v.del, T.penta3 - v.p3, T.report_on_time - v.rep];
+      const below = gaps.filter((g) => g > 0).length, far = gaps.filter((g) => g >= 10).length;
+      const status = far >= 3 ? 'critical' : below >= 2 ? 'warning' : 'good';
+      return { n, d: rs[0].district, ...v, below, status };
+    }).sort((a, b) => ({ critical: 0, warning: 1, good: 2 } as any)[a.status] - ({ critical: 0, warning: 1, good: 2 } as any)[b.status] || a.anc4 - b.anc4);
+  }
+
+  function facTable(rows: Row[]) {
+    const fr = facRows(rows);
+    $('fac-count').textContent = `${fr.length} facilities · sorted by need`;
+    ($('t-fac').querySelector('tbody') as HTMLElement).innerHTML = fr.map((f) => { const s = (STATUS as any)[f.status]; return `<tr><td>${f.n}</td><td>${f.d}</td><td>${pct(f.anc4)}</td><td>${pct(f.del)}</td><td>${pct(f.p3)}</td><td>${pct(f.rep)}</td><td>${f.so}</td><td><span class="sev"><span class="dot" style="background:${s.c}"></span>${s.i} ${s.l}</span></td></tr>`; }).join('');
+  }
+
+  function render() { const rows = sel(); kpis(rows); trend(); byDistrict(); heat(); facTable(rows); }
+  fD.addEventListener('change', render); fP.addEventListener('change', render); fI.addEventListener('change', byDistrict);
+  $('dl-csv').addEventListener('click', () => {
+    const rows = sel(); const keys = Object.keys(rows[0]);
+    const csv = '# Synthetic demonstration data (fictional districts and facilities)\n' + [keys.join(','), ...rows.map((r) => keys.map((k) => `"${String((r as any)[k]).replace(/"/g, '""')}"`).join(','))].join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'mch_services_example.csv'; a.click(); URL.revokeObjectURL(a.href);
+  });
+  render();
+</script>

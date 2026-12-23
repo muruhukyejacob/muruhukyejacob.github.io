@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 (My Skills redesign; new example dashboard)
+- My Skills rebuilt as an interactive skills explorer: side menu (horizontal on phones) switching between seven skill panels, deep links (e.g. /skills/#driving), keyboard navigation, previous/next links; searchable and filterable technical toolkit.
+- New example dashboard /skills/dashboards/health-services/ (maternal and child health services; fictional districts and facilities; simulated data from scripts/make-health-dashboard-data.py). Replaces the previous learning and coaching dashboard, which has been removed with its preview image.
+- Dashboard example links now open in a new tab.
+
 ## 2026-12-24 (visitor counter)
 - My Skills: removed the "Responsible use of AI" section; building systems renumbered to 7.
 - My Skills: removed the "Publishing websites and dashboards" point from Use of GitHub.
