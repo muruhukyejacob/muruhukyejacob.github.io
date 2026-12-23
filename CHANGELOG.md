@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24 (feedback page, About justification)
+- New Feedback page (/feedback/, in the menu): ten "Why work with me" reasons shown in a new random order on each visit; a section for client and collaborator feedback (empty until real, permitted feedback is added in src/data/feedback.ts); a feedback form that sends privately by email, then clears and hides.
+- About page biography paragraphs justified.
+
 ## 2026-12-24 (home stats and biography)
 - Home page headline numbers now count up when they come into view (static for reduced-motion users); modules taught updated from 5 to 8 to match the Teaching page.
 - Academic biography on the publications page expanded to four justified paragraphs.

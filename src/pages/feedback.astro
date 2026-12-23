@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { site } from '../data/site';
+import { reasons, testimonials } from '../data/feedback';
+---
+<Base title="Feedback and Recommendations" description="Why researchers, organisations and students work with Muruhukye Jacob, feedback from clients and collaborators, and a form to share your own feedback.">
+  <PageHero eyebrow="Feedback" title="Why work with me" lead="Ten reasons researchers, organisations and students choose to collaborate with me, and a place to share your experience of working together." />
+
+  <section class="section">
+    <div class="container">
+      <ol class="reasons shuffle" aria-label="Reasons to work with me">
+        {reasons.map((r) => (
+          <li class="card reason">
+            <span class="badge" aria-hidden="true"><Icon name="check" size={18} /></span>
+            <h3>{r.title}</h3>
+            <p>{r.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="cta"><a class="btn btn-primary" href="/contact/">Discuss your project</a></p>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="container">
+      <h2>Feedback from clients and collaborators</h2>
+      {testimonials.length > 0 ? (
+        <div class="tgrid shuffle">
+          {testimonials.map((t) => (
+            <figure class="card tcard">
+              <blockquote>“{t.quote}”</blockquote>
+              <figcaption><strong>{t.name}</strong><span>{t.role} · {t.relation}</span></figcaption>
+            </figure>
+          ))}
+        </div>
+      ) : (
+        <p class="muted">Feedback from clients and collaborators will appear here once it has been received and the authors have agreed to it being shown.</p>
+      )}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container narrow">
+      <h2>Share your feedback</h2>
+      <p class="muted">Have you worked with me? Your feedback is sent privately to me by email and is not published on this site. Selected comments may be shown only with your permission.</p>
+      <form id="fb-form" class="form" data-u={site.emailUser} data-d={site.emailDomain}>
+        <label>Your name<input name="name" required autocomplete="name" /></label>
+        <label>Position and organisation (optional)<input name="org" autocomplete="organization" /></label>
+        <label>How we worked together
+          <select name="rel">
+            <option>Client</option><option>Research collaborator</option><option>Student</option><option>Training participant</option><option>Colleague</option>
+          </select>
+        </label>
+        <label>Your feedback<textarea name="msg" rows="5" required></textarea></label>
+        <label class="check"><input type="checkbox" name="ok" /> You may show my feedback on this website with my name</label>
+        <button class="btn btn-primary" type="submit"><Icon name="mail" size={18} /> Post feedback</button>
+        <p class="muted small">Posting opens your email application with the feedback ready to send.</p>
+      </form>
+      <p id="fb-thanks" class="thanks" hidden role="status">Thank you. Please press send in your email application to deliver your feedback.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .reasons { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+  .reason { position: relative; }
+  .reason h3 { margin: .6rem 0 .4rem; font-size: 1.1rem; }
+  .reason p { margin: 0; text-align: justify; hyphens: auto; }
+  .badge { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #1f6f78; color: #fff; }
+  .cta { margin-top: 2rem; text-align: center; }
+  .alt { background: var(--paper, #f5f7f9); }
+  .tgrid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .tcard { margin: 0; } .tcard blockquote { margin: 0 0 1rem; font-style: italic; }
+  .tcard figcaption { display: grid; gap: .2rem; } .tcard figcaption span { color: var(--muted, #5b6672); font-size: .9rem; }
+  .narrow { max-width: 760px; }
+  .form { display: grid; gap: 1rem; margin-top: 1rem; }
+  .form label { display: grid; gap: .35rem; font-weight: 600; font-size: .95rem; color: var(--navy); }
+  .form label.check { display: flex; gap: .5rem; align-items: center; font-weight: 400; }
+  .form input:not([type=checkbox]), .form select, .form textarea { font: inherit; font-weight: 400; padding: .7rem .9rem; border: 1px solid #cfd5dc; border-radius: 10px; background: #fff; color: var(--ink); }
+  .form button { justify-self: start; }
+  .form[hidden], .thanks[hidden] { display: none; }
+  .small { font-size: .85rem; margin: 0; }
+  .thanks { margin-top: 1rem; padding: 1rem 1.2rem; border-left: 4px solid #1f6f78; background: #eef6f6; border-radius: 8px; }
+</style>
+<script>
+  // New random order on every visit (Fisher–Yates).
+  document.querySelectorAll('.shuffle').forEach((list) => {
+    const items = [...list.children];
+    for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; }
+    items.forEach((el) => list.appendChild(el));
+  });
+  const form = document.getElementById('fb-form') as HTMLFormElement;
+  const thanks = document.getElementById('fb-thanks')!;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const f = new FormData(form);
+    const addr = `${form.dataset.u}@${form.dataset.d}`;
+    const subject = `Website feedback from ${f.get('name')}`;
+    const body = `${f.get('msg')}\n\n— ${f.get('name')}${f.get('org') ? ', ' + f.get('org') : ''} (${f.get('rel')})\nPermission to show on website: ${f.get('ok') ? 'Yes' : 'No'}`;
+    window.location.href = `mailto:${addr}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    form.reset(); form.hidden = true; thanks.hidden = false;
+  });
+</script>
