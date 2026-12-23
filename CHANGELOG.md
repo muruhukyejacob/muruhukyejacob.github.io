@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-24 (compact page banners)
+- Blue page banner on all inner pages made compact (desktop height about 350px → 225px): smaller heading and padding, smaller decorative ring (hidden on phones), thin gold line beneath.
+
 ## 2026-12-24 (feedback page, About justification)
 - New Feedback page (/feedback/, in the menu): ten "Why work with me" reasons shown in a new random order on each visit; a section for client and collaborator feedback (empty until real, permitted feedback is added in src/data/feedback.ts); a feedback form that sends privately by email, then clears and hides.
 - About page biography paragraphs justified.
