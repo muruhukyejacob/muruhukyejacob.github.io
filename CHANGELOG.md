@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 (later)
+- Expanded responsibilities for every employment role and field assignment (field assignments now listed as bullet points).
+- Teaching modules list updated to include Language Programming, Stochastic Modelling and Biostatistics and Epidemiology.
+- Added WhatsApp contact (+256 767 866 360) to the Contact page and footer; the CV PDF still omits phone numbers.
+
 ## 2026-12-24
 - Master of Biostatistics shown as completed (2024–2026); graduation added to milestones; biographies updated.
 - Maternal and reproductive health project retitled as the Master of Biostatistics dissertation, with a new photo.

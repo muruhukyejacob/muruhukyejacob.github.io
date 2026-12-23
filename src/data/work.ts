@@ -214,9 +214,12 @@ export const services = [
 export const teaching = {
   modules: [
     'Statistical Programming (R, Stata, SPSS, C++)',
+    'Language Programming',
     'Statistical Modelling',
+    'Stochastic Modelling',
     'Intermediate Statistical Methods',
-    'Ethics for Statisticians',
+    'Biostatistics and Epidemiology',
+    'Professional Ethics of Statisticians',
     'Actuarial Mathematics',
   ],
   trainings: [

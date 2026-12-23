@@ -88,6 +88,7 @@ const person = {
           <h2>{site.name}</h2>
           <p>Biostatistician and researcher working on climate change, health and urban resilience in Uganda and East Africa.</p>
           <p><Icon name="pin" size={16} /> {site.location}</p>
+          {site.whatsapp && <p><a href={`https://wa.me/${site.whatsapp}`} rel="noopener" target="_blank"><Icon name="whatsapp" size={16} /> WhatsApp {site.whatsappDisplay}</a></p>}
         </div>
         <div>
           <h2>Explore</h2>

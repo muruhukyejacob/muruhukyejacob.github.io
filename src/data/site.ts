@@ -12,6 +12,9 @@ export const site = {
   // The email is assembled in the browser to reduce scraping. Set to '' to hide it.
   emailUser: 'muruhukyejacob',
   emailDomain: 'gmail.com',
+  // WhatsApp number in international format without '+' (used for wa.me links). Set to '' to hide.
+  whatsapp: '256767866360',
+  whatsappDisplay: '+256 767 866 360',
   links: {
     linkedin: 'https://www.linkedin.com/in/muruhukye-jacob-113a43191',
     orcid: 'https://orcid.org/0009-0003-7534-7674',

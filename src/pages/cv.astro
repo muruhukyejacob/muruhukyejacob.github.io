@@ -36,7 +36,7 @@ import { skillGroups } from '../data/work';
         <div class="item">
           <div class="line"><strong>{f.role}</strong><span>{f.period}</span></div>
           <div class="muted">{f.org}</div>
-          <p>{f.text}</p>
+          <ul>{f.points.map((x) => <li>{x}</li>)}</ul>
         </div>
       ))}
 

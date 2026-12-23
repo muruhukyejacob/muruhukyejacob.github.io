@@ -32,6 +32,13 @@ import { site } from '../data/site';
         <div class="card">
           <h3>Email</h3>
           <p id="email-slot" class="muted">Enable JavaScript to see the email address.</p>
+          {site.whatsapp && (
+            <>
+              <h3 style="margin-top:1.2rem">WhatsApp</h3>
+              <p class="muted" style="margin-bottom:.6rem">{site.whatsappDisplay}</p>
+              <a class="btn btn-whatsapp" href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hello Jacob, I found your website and would like to get in touch.')}`} rel="noopener" target="_blank"><Icon name="whatsapp" size={18} /> Chat on WhatsApp</a>
+            </>
+          )}
           <h3 style="margin-top:1.2rem">Location</h3>
           <p class="muted">{site.location} (East Africa Time, UTC+3)</p>
           <h3 style="margin-top:1.2rem">Professional profiles</h3>
@@ -42,6 +49,8 @@ import { site } from '../data/site';
   </section>
 </Base>
 <style>
+  .btn-whatsapp { background: #1f8a4c; color: #fff; }
+  .btn-whatsapp:hover { background: #17703d; color: #fff; }
   .form { display: grid; gap: 1rem; margin-top: 1rem; }
   .form label { display: grid; gap: .35rem; font-weight: 600; font-size: .95rem; color: var(--navy); }
   .form input, .form select, .form textarea { font: inherit; font-weight: 400; padding: .7rem .9rem; border: 1px solid #cfd5dc; border-radius: 10px; background: #fff; color: var(--ink); }

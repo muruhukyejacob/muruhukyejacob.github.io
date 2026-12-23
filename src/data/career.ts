@@ -7,10 +7,12 @@ export const experience = [
     place: 'Kampala',
     period: 'May 2025 – present',
     points: [
-      'Leads statistical analysis for climate, health, migration and nature-based-solutions studies in R, Stata and Python, from analysis plan to tables, figures and interpretation.',
+      'Leads statistical analysis for climate, health, migration and nature-based-solutions studies in R, Stata and Python, from the analysis plan through to tables, figures and interpretation.',
+      'Kampala–Kasese floods and health study: cleaned and harmonised the household dataset and modelled flood exposure and severity against health outcomes using Firth logistic, multivariate probit and modified Poisson regression.',
+      'Kafu catchment nature-based solutions survey (Hoima): analysed community participation in, and financing of, nature-based solutions with modified Poisson regression and robust standard errors, and prepared objective-based results; contributed to a Kafu–Rwizi comparative analysis.',
       'Designs, deploys and administers KoboToolbox/ODK questionnaires with skip logic, constraints and real-time validation; manages the project Kobo account and pretests tools with field teams.',
-      'Runs same-day quality checks on incoming submissions and keeps documented, version-controlled cleaning scripts with a full audit trail.',
-      'Applies regression, propensity score matching and difference-in-differences; writes technical reports, manuscripts and grant proposal sections.',
+      'Runs same-day quality checks on incoming submissions, resolves discrepancies with enumerators, and keeps documented, version-controlled cleaning scripts with a full audit trail.',
+      'Applies regression, propensity score matching and difference-in-differences; prepares cleaned datasets, do-files, analysis briefs, technical reports, manuscripts and grant proposal sections.',
     ],
   },
   {
@@ -19,8 +21,11 @@ export const experience = [
     place: 'Kampala',
     period: 'May 2025 – present',
     points: [
-      'Coordinates and supervises field data capture across Kampala, Wakiso, Kasese and Hoima.',
-      'Designs mixed-methods studies combining household surveys with photovoice, asset mapping, KIIs and FGDs; facilitates community co-design and systems-mapping workshops.',
+      'Coordinates and supervises field data capture across Kampala, Wakiso, Kasese and Hoima, tracking submissions against field schedules and escalating bottlenecks.',
+      'Urban Futures programme in four Kampala informal settlements (Makerere Kivulu, Acholi Quarters, Bwaise and Kikubamutwe): analysed key informant interview and focus group transcripts and about 700 photovoice entries in NVivo, building codebooks and evidence matrices.',
+      'Contributes to statistical reports, manuscripts, photo stories and other knowledge products on flooding, waste, heat, housing and health in informal settlements.',
+      'Facilitates community co-design and systems-mapping workshops — including the Acholi Quarters workshop on waste, drainage and power, and later workshops on a composite Kampala systems map and impact pathways — and writes the workshop reports.',
+      'Designs mixed-methods studies combining household surveys with photovoice, asset mapping, key informant interviews and focus group discussions.',
       'Trains students, researchers and field staff in R, Stata, SPSS, electronic data collection tool design and qualitative analysis.',
     ],
   },
@@ -30,7 +35,8 @@ export const experience = [
     place: 'Kampala',
     period: 'Aug 2026 – present',
     points: [
-      'Manages client study data end to end: instrument development, database set-up, cleaning, quality assurance, analysis and manuscript support.',
+      'Manages client study data end to end, from instrument development and database set-up to cleaning and quality assurance.',
+      'Carries out statistical analysis for client studies and supports the writing of manuscripts and reports.',
     ],
   },
   {
@@ -39,7 +45,9 @@ export const experience = [
     place: 'Kampala',
     period: 'Jan 2026 – present',
     points: [
-      'Provides study design, sample size and power calculations and analysis to academic and development clients.',
+      'Co-founded the consultancy and provides study design, sample size and power calculations, and statistical analysis to academic and development clients.',
+      'Supports Master’s and PhD students and research teams: reviewing research tools, analysis plans and results chapters, advising on model choice and interpretation, and helping respond to supervisors’ and examiners’ comments.',
+      'Redesigns questionnaires into KoboToolbox XLSForms with skip patterns and data-quality checks, and harmonises datasets from different sources (Excel, SPSS) with data-quality reports.',
       'Lead Trainer, R Programming, in the ASCA 10-day R & Stata training (March–April 2026).',
     ],
   },
@@ -49,7 +57,9 @@ export const experience = [
     place: 'Kampala',
     period: 'Mar 2026 – present',
     points: [
-      'Teaches Statistical Programming (R, Stata, SPSS, C++), Statistical Modelling, Intermediate Statistical Methods, Ethics for Statisticians and Actuarial Mathematics; sets and moderates examinations.',
+      'Teaches Bachelor of Statistics and Bachelor of Commerce (actuarial science) students in Statistical Programming (R, Stata, SPSS, C++), Language Programming, Statistical Modelling, Stochastic Modelling, Intermediate Statistical Methods, Biostatistics and Epidemiology, Professional Ethics of Statisticians, and Actuarial Mathematics.',
+      'Develops teaching and assessment materials — lecture slides, assignments, tests and final examinations — covering topics from probability, estimation and the central limit theorem to measures of disease frequency, annuities and life tables, Stata, GIS, NVivo and data quality management.',
+      'Sets and moderates examinations, and is writing a textbook for the Intermediate Statistical Methods course.',
       'Supervises interns and mentors students on data management and dissertation analysis.',
     ],
   },
@@ -60,25 +70,46 @@ export const fieldAssignments = [
     role: 'Statistician and Field Team Lead (Elegu and Kamdini stations)',
     org: 'Improving Freight Flow and Predictability on Uganda’s Northern Corridor',
     period: 'Nov 2026',
-    text: 'Helped frame the questionnaire, designed the KoboToolbox electronic tool, ran data quality checks and harmonised datasets after field clarifications; led data collection at Elegu and Kamdini and conducted driver interviews, KIIs and FGDs.',
+    points: [
+      'Helped frame the questionnaire so that each question was clear and answerable in the field.',
+      'Designed the electronic data collection tool in KoboToolbox.',
+      'Ran data quality assessment checks and harmonised the datasets after receiving clarifications from the field.',
+      'Led the data collection team at the Elegu and Kamdini stations.',
+      'Conducted driver interviews, key informant interviews and focus group discussions.',
+    ],
   },
   {
     role: 'Field Consultant – Quantitative & Qualitative Data Collection',
     org: 'UNCDF Climate Risk & Vulnerability Assessment, Karamoja (Moroto, Kotido, Nakapiripirit); MUCCRI with Oiko',
     period: 'Aug 2026',
-    text: 'Resident in the study districts for the 24-day collection period; administered KoboCollect household interviews, supported KIIs and FGDs, led community entry and consent, and ran daily completeness and consistency checks.',
+    points: [
+      'Lived in the study districts for the 24-day data collection period.',
+      'Administered household interviews in KoboCollect and collected data for the community perception study.',
+      'Supported key informant interviews and focus group discussions.',
+      'Led community entry and informed consent procedures.',
+      'Ran daily completeness and consistency checks on submissions.',
+    ],
   },
   {
     role: 'XLSForm Developer & Data Collector',
     org: 'Victoria Basin Facility Household Survey, Cattle Corridor',
     period: 'Oct 2026',
-    text: 'Converted the paper survey tool into a KoboToolbox XLSForm with relevance, constraints and validation; deployed it on tablets and quality-checked submissions.',
+    points: [
+      'Converted the paper household survey tool into a KoboToolbox XLSForm with relevance conditions, constraints and validation rules.',
+      'Deployed the form on tablets and quality-checked incoming submissions.',
+      'Collected household data in the cattle corridor and prepared reference materials for enumerators.',
+    ],
   },
   {
     role: 'Household listing, sampling and interviews',
     org: 'Kisoro heat-wave study; GKMA flooding study; Climate, Health & Neighbourhood Wellbeing (Kampala, Kasese)',
     period: 'Aug 2025 – Jun 2026',
-    text: 'Village household listing and selection by protocol; built and maintained the household database for the Kampala–Kasese study and modelled climate–health associations in R and Stata.',
+    points: [
+      'Listed village households and selected respondents according to each study protocol.',
+      'Conducted household interviews and checked data quality in the field.',
+      'Built and maintained the household database for the Kampala–Kasese study, including cleaning and harmonising village, religion and household variables.',
+      'Modelled climate–health associations in R and Stata and prepared cleaned datasets, do-files and analysis briefs.',
+    ],
   },
 ];
 

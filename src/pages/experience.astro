@@ -29,7 +29,7 @@ import { experience, fieldAssignments } from '../data/career';
             <span class="period">{f.period}</span>
             <h3>{f.role}</h3>
             <div class="org">{f.org}</div>
-            <p>{f.text}</p>
+            <ul>{f.points.map((x) => <li>{x}</li>)}</ul>
           </li>
         ))}
       </ol>
