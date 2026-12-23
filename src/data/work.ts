@@ -125,11 +125,11 @@ export const projects: Project[] = [
     status: 'Completed',
     period: '2025 – 2026',
     area: 'Climate change',
-    location: 'Hoima',
+    location: 'Hoima and Buhweju',
     image: 'nbs-seedling',
     imageAlt: 'Hands planting a young tree seedling in fresh soil',
     summary:
-      'Household survey research on nature-based solutions in the Kafu catchment, analysed within MUCCRI’s nature-based-solutions portfolio.',
+      'Household survey research on nature-based solutions in the Kafu catchment, covering Hoima and Buhweju districts, analysed within MUCCRI’s nature-based-solutions portfolio.',
     role: ['Statistical analysis and reporting of the household survey data', 'Collaboration on manuscripts from the study', 'Research support for students using the study data'],
     methods: ['Household survey', 'R', 'Stata'],
   },

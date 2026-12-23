@@ -2,6 +2,7 @@
 
 ## 2026-12-24 (Kafu NbS role correction)
 - Kafu catchment nature-based solutions project: removed "Field data supervision in Hoima"; role now statistical analysis and reporting, manuscript collaboration and student research support. Hoima removed from the field-supervision lines on the Experience and CV pages; CV PDF regenerated.
+- Kafu NbS project location updated to Hoima and Buhweju.
 
 ## 2026-12-24 (compact page banners)
 - Blue page banner on all inner pages made compact (desktop height about 350px → 225px): smaller heading and padding, smaller decorative ring (hidden on phones), thin gold line beneath.
