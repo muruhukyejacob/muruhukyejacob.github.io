@@ -116,7 +116,7 @@ const person = {
             <li><a href={site.links.orcid} rel="me noopener">ORCID</a></li>
             {site.links.researchgate && <li><a href={site.links.researchgate} rel="me noopener">ResearchGate</a></li>}
             <li><a href={site.links.linkedin} rel="me noopener">LinkedIn</a></li>
-            <li><a href={site.links.github} rel="me noopener">GitHub</a></li>
+            {site.links.github && <li><a href={site.links.github} rel="me noopener">GitHub</a></li>}
           </ul>
         </div>
       </div>

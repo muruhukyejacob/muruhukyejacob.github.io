@@ -18,7 +18,7 @@ export const site = {
   links: {
     linkedin: 'https://www.linkedin.com/in/muruhukye-jacob-113a43191',
     orcid: 'https://orcid.org/0009-0003-7534-7674',
-    github: 'https://github.com/muruhukyejacob',
+    github: '', // GitHub profile link hidden at the owner's request; add the URL back to show it.
     gainrep: 'https://www.gainrep.com/profile/muruhukye.jacob',
     // Add when available:
     scholar: 'https://scholar.google.com/citations?user=0k0jKDUAAAAJ',

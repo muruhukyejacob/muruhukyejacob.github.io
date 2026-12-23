@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24 (GitHub link removed; Feedback restyle)
+- Removed every link to the GitHub profile and repository (footer, social links, structured data, My Skills page, example dashboard). Restore by setting `links.github` in src/data/site.ts.
+- Feedback page: rotating spotlight banner of the recommendations with dot controls, two-column cards with alternating teal and gold accents.
+
 ## 2026-12-24 (Experience justification)
 - Experience page responsibilities justified (employment and field assignments).
 

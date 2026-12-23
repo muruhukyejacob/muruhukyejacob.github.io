@@ -90,7 +90,7 @@ const kinds = [
           <div class="b"><span class="tag">HTML · GitHub Pages</span><h4>Learning & coaching dashboard</h4><p class="muted">Baseline-to-endline literacy and numeracy, coaching and school-support priorities for a pre-primary programme.</p><a class="btn btn-primary sm" href="/example-dashboard/">Open dashboard</a></div>
         </article>
       </div>
-      <p class="muted small">All example dashboards use synthetic data. Their source code is on <a href="https://github.com/muruhukyejacob/muruhukyejacob.github.io" rel="noopener" target="_blank">GitHub</a>.</p>
+      <p class="muted small">All example dashboards use synthetic data.</p>
 
       <h3 class="mt">Dashboards I can build for you</h3>
       <div class="grid grid-3">
@@ -111,12 +111,11 @@ const kinds = [
           <li><strong>Publishing websites and dashboards:</strong> this website and its example dashboards are hosted free on GitHub Pages and rebuilt automatically by GitHub Actions whenever I push a change.</li>
           <li><strong>Collaboration:</strong> branches and pull requests for reviewing changes before they go live.</li>
         </ul>
-        <a class="btn btn-ghost" href={site.links.github} rel="me noopener" target="_blank"><Icon name="github" size={18} /> My GitHub profile</a>
+        {site.links.github && <a class="btn btn-ghost" href={site.links.github} rel="me noopener" target="_blank"><Icon name="github" size={18} /> My GitHub profile</a>}
       </div>
       <div class="card">
         <h3>See it in practice</h3>
-        <p class="muted">The source code of this website — pages, publication catalogue, dashboards and deployment workflow — is public:</p>
-        <p><a href="https://github.com/muruhukyejacob/muruhukyejacob.github.io" rel="noopener" target="_blank">github.com/muruhukyejacob/muruhukyejacob.github.io</a></p>
+        <p class="muted">This website is itself the example: its pages, publication catalogue, dashboards and deployment workflow are kept under version control with Git and published automatically to GitHub Pages with GitHub Actions.</p>
       </div>
     </div>
   </section>

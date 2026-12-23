@@ -6,13 +6,20 @@ import { site } from '../data/site';
 import { reasons, testimonials } from '../data/feedback';
 ---
 <Base title="Feedback and Recommendations" description="Why researchers, organisations and students work with Muruhukye Jacob, feedback from clients and collaborators, and a form to share your own feedback.">
-  <PageHero eyebrow="Feedback" title="Why work with me" lead="Ten reasons researchers, organisations and students choose to collaborate with me, and a place to share your experience of working together." />
+  <PageHero eyebrow="Feedback" title="Why work with me" lead="Why researchers, organisations and students choose to collaborate with me, and a place to share your experience of working together." />
 
   <section class="section">
     <div class="container">
+      <div class="spot" aria-live="polite">
+        <span class="spot-mark" aria-hidden="true">“</span>
+        <p id="spot-text" class="spot-text"></p>
+        <p id="spot-title" class="spot-title"></p>
+        <div class="spot-dots" id="spot-dots" role="tablist" aria-label="Choose a recommendation"></div>
+      </div>
+      <h2 class="rec-h">Ten reasons to work with me</h2>
       <ol class="reasons shuffle" aria-label="Reasons to work with me">
         {reasons.map((r) => (
-          <li class="card reason">
+          <li class="reason">
             <span class="badge" aria-hidden="true"><Icon name="check" size={18} /></span>
             <h3>{r.title}</h3>
             <p>{r.text}</p>
@@ -63,9 +70,23 @@ import { reasons, testimonials } from '../data/feedback';
   </section>
 </Base>
 <style>
-  .reasons { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
-  .reason { position: relative; }
-  .reason h3 { margin: .6rem 0 .4rem; font-size: 1.1rem; }
+  .reasons { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (max-width: 720px) { .reasons { grid-template-columns: 1fr; } }
+  .reason { position: relative; background: #fff; border: 1px solid var(--line); border-top: 4px solid #1f6f78; border-radius: 14px; padding: 1.4rem 1.4rem 1.5rem; box-shadow: 0 6px 18px rgba(14, 42, 71, .07); transition: transform .2s, box-shadow .2s; }
+  .reason:nth-child(even) { border-top-color: #c9821f; }
+  .reason:nth-child(even) .badge { background: #c9821f; }
+  .reason:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(14, 42, 71, .12); }
+  .reason h3 { margin: .7rem 0 .45rem; font-size: 1.1rem; color: var(--navy); }
+  .rec-h { margin: 2.5rem 0 1.2rem; text-align: center; }
+  .spot { position: relative; background: linear-gradient(135deg, #0e2a47 0%, #17496a 60%, #1f6f78 100%); color: #e8eef5; border-radius: 18px; padding: clamp(1.6rem, 4vw, 2.6rem) clamp(1.4rem, 5vw, 3.5rem); text-align: center; overflow: hidden; }
+  .spot-mark { position: absolute; left: 1rem; top: -1.6rem; font: 700 9rem/1 Georgia, serif; color: rgba(240, 184, 92, .25); }
+  .spot-text { position: relative; font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.55; max-width: 60ch; margin: 0 auto .9rem; min-height: 4.6em; transition: opacity .35s; }
+  .spot-title { color: #f0b85c; font-weight: 700; letter-spacing: .04em; margin: 0 0 1rem; transition: opacity .35s; }
+  .spot-dots { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; }
+  .spot-dots :global(button) { flex: 0 0 auto; display: block; box-sizing: content-box; width: 12px; height: 12px; min-width: 0; min-height: 0; border-radius: 50%; border: 6px solid transparent; background: rgba(255,255,255,.35) content-box; padding: 0; cursor: pointer; }
+  .spot-dots :global(button[aria-selected=true]) { background-color: #f0b85c; }
+  .fade { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) { .reason, .spot-text, .spot-title { transition: none; } }
   .reason p { margin: 0; text-align: justify; hyphens: auto; }
   .badge { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #1f6f78; color: #fff; }
   .cta { margin-top: 2rem; text-align: center; }
@@ -90,6 +111,24 @@ import { reasons, testimonials } from '../data/feedback';
     for (let i = items.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [items[i], items[j]] = [items[j], items[i]]; }
     items.forEach((el) => list.appendChild(el));
   });
+  // Spotlight: rotates through the (already shuffled) reasons.
+  const cards = [...document.querySelectorAll('.reason')];
+  const tEl = document.getElementById('spot-text')!, hEl = document.getElementById('spot-title')!, dots = document.getElementById('spot-dots')!;
+  let k = 0, timer: number | undefined;
+  const show = (i: number) => {
+    k = (i + cards.length) % cards.length;
+    tEl.classList.add('fade'); hEl.classList.add('fade');
+    setTimeout(() => {
+      tEl.textContent = cards[k].querySelector('p')!.textContent; hEl.textContent = cards[k].querySelector('h3')!.textContent;
+      tEl.classList.remove('fade'); hEl.classList.remove('fade');
+    }, 200);
+    [...dots.children].forEach((d, j) => d.setAttribute('aria-selected', String(j === k)));
+  };
+  cards.forEach((c, j) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-label', c.querySelector('h3')!.textContent || ''); b.onclick = () => { show(j); restart(); }; dots.appendChild(b); });
+  const restart = () => { clearInterval(timer); if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = window.setInterval(() => show(k + 1), 7000); };
+  tEl.textContent = cards[0].querySelector('p')!.textContent; hEl.textContent = cards[0].querySelector('h3')!.textContent;
+  [...dots.children].forEach((d, j) => d.setAttribute('aria-selected', String(j === 0)));
+  restart();
   const form = document.getElementById('fb-form') as HTMLFormElement;
   const thanks = document.getElementById('fb-thanks')!;
   form.addEventListener('submit', (e) => {
