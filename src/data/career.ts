@@ -101,7 +101,7 @@ export const education = [
     period: '2015',
   },
   {
-    award: 'Uganda Certificate of Education (UCE), Division I',
+    award: 'Uganda Certificate of Education (UCE)',
     org: 'Mbarara High School',
     period: '2013',
   },

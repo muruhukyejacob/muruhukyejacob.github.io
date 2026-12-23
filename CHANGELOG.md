@@ -4,7 +4,7 @@
 - Master of Biostatistics shown as completed (2024–2026); graduation added to milestones; biographies updated.
 - Maternal and reproductive health project retitled as the Master of Biostatistics dissertation, with a new photo.
 - New photos for the Kafu nature-based solutions and clinical-trials evidence synthesis projects.
-- Removed the honours class from the BSc entry.
+- Removed the honours class from the BSc entry and the division from the UCE entry.
 - Regenerated the public CV PDF.
 
 ## 2026-12-16
