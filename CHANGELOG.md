@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-24 (Experience justification)
+- Experience page responsibilities justified (employment and field assignments).
+
 ## 2026-12-24 (Kafu NbS role correction)
 - Kafu catchment nature-based solutions project: removed "Field data supervision in Hoima"; role now statistical analysis and reporting, manuscript collaboration and student research support. Hoima removed from the field-supervision lines on the Experience and CV pages; CV PDF regenerated.
 - Kafu NbS project location updated to Hoima and Buhweju.
