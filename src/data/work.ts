@@ -144,7 +144,7 @@ export const projects: Project[] = [
       'My Master of Biostatistics dissertation research at Makerere University School of Public Health, using Uganda Demographic and Health Survey and Malaria Indicator Survey data on antenatal care, birth intervals and modern contraceptive use. The dissertation examined the effect of educational attainment on modern contraceptive use with a multilevel analysis of the 2022 Uganda Demographic and Health Survey.',
     image: 'maternal-contraceptive',
     imageAlt: 'Close-up of hands preparing a single-dose injectable contraceptive',
-    role: ['Dissertation research for the Master of Biostatistics (completed 2026)', 'First author and co-author of published and submitted manuscripts', 'Survey-weighted, multilevel and causal-inference analysis in R'],
+    role: ['Dissertation research for the Master of Biostatistics (completed 2026)', 'First author of four manuscripts from the dissertation, currently in preparation', 'Survey-weighted, multilevel and causal-inference analysis in R'],
     methods: ['Complex survey weights', 'Modified Poisson GLM', 'Multilevel models', 'Propensity score matching'],
   },
   {
