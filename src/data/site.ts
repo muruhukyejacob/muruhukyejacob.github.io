@@ -6,7 +6,7 @@ export const site = {
   title: 'Muruhukye Jacob — Biostatistician, Climate & Health Researcher',
   tagline: 'Biostatistician · Climate & Health Researcher · Lecturer · Research Consultant',
   description:
-    'Muruhukye Jacob is a Ugandan biostatistician and researcher at Makerere University working on climate change, health and urban resilience, offering statistical analysis, research design, data systems and training.',
+    'Muruhukye Jacob is a Ugandan biostatistician (Master of Biostatistics, Makerere University) and researcher working on climate change, health and urban resilience, offering statistical analysis, research design, data systems and training.',
   location: 'Kampala, Uganda',
   languages: ['English', 'Luganda', 'Runyankole'],
   // The email is assembled in the browser to reduce scraping. Set to '' to hide it.

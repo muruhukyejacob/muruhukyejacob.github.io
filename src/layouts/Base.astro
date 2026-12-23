@@ -29,6 +29,10 @@ const person = {
     { '@type': 'CollegeOrUniversity', name: 'Kyambogo University' },
     { '@type': 'CollegeOrUniversity', name: 'Makerere University School of Public Health' },
   ],
+  hasCredential: [
+    { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'Master of Biostatistics', recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Makerere University School of Public Health' } },
+    { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'Bachelor of Science in Statistics', recognizedBy: { '@type': 'CollegeOrUniversity', name: 'Kyambogo University' } },
+  ],
   knowsAbout: ['Biostatistics', 'Epidemiology', 'Climate change and health', 'Statistical modelling', 'Survey methodology', 'Data management', 'R', 'Stata'],
   knowsLanguage: site.languages,
   identifier: { '@type': 'PropertyValue', propertyID: 'ORCID', value: site.orcidId },

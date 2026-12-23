@@ -22,7 +22,7 @@ const expertise = [
       <div class="hero-text">
         <span class="eyebrow">Biostatistician · Researcher · Lecturer</span>
         <h1>Turning data into evidence for health and climate resilience.</h1>
-        <p class="lead">I am <strong>Muruhukye Jacob</strong>, a biostatistician and researcher at Makerere University’s Centre for Climate Change Research and Innovation and the Urban Action Lab. I support research from design to publication — methodology, electronic data systems, quantitative and qualitative analysis, and scientific writing.</p>
+        <p class="lead">I am <strong>Muruhukye Jacob</strong>, a biostatistician with a <strong>Master of Biostatistics</strong> from Makerere University School of Public Health, working as a researcher at Makerere University’s Centre for Climate Change Research and Innovation and the Urban Action Lab. I support research from design to publication — methodology, electronic data systems, quantitative and qualitative analysis, and scientific writing.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="/research/">View publications <Icon name="arrow" size={18} /></a>
           <a class="btn btn-ghost" href="/contact/">Work with me</a>
@@ -136,8 +136,9 @@ const expertise = [
       if (k < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
+    setTimeout(() => (el.textContent = end + suffix), dur + 150); // guarantees the final value even if frames are paused
   };
-  if (!reduce && 'IntersectionObserver' in window) {
+  if (!reduce && !document.hidden && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { run(e.target as HTMLElement); io.unobserve(e.target); } }), { threshold: 0.4 });
     nums.forEach((el) => { el.textContent = '0'; io.observe(el); });
   }
