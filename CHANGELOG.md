@@ -2,6 +2,7 @@
 
 ## 2026-12-24 (visitor counter)
 - My Skills: removed the "Responsible use of AI" section; building systems renumbered to 7.
+- My Skills: removed the "Publishing websites and dashboards" point from Use of GitHub.
 - Footer visitor counter. Live site: real recorded visits from 24 December 2026, stored by the free Abacus counting service (abacus.jasoncameron.dev), counted once per browser session. Demo build (PUBLIC_COUNTER_DEMO=1): simulated count starting at 1,647, +1/3/8 per session, labelled as simulated.
 
 ## 2026-12-24 (Feedback page removed)
