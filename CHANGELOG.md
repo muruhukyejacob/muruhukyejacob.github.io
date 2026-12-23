@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-24 (Feedback page removed)
+- Removed the Feedback page and its menu link at the owner's request (recoverable from git history, commit f95402e).
+
 ## 2026-12-24 (feedback cards; footer)
 - Feedback page: client feedback cards (initials avatar, name, message); ten messages stored as drafts in src/data/feedback.ts and shown only once set to 'approved'. Old feedback form and empty notice removed; new "Leave Your Feedback" button opens a dialog that emails feedback for review.
 - Footer: smaller bottom band for the copyright line.
