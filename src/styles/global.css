@@ -133,3 +133,20 @@ figcaption { font-size: .88rem; color: var(--muted); margin-top: .5rem; }
   .card { box-shadow: none; }
   a { color: #000; }
 }
+
+/* Announcement ribbon: text scrolls right to left; pauses on hover/focus; static for reduced motion */
+.ribbon { display: block; overflow: hidden; background: #9c5d0c; color: #fff; text-decoration: none; font-weight: 600; font-size: .92rem; white-space: nowrap; position: relative; z-index: 60; }
+.ribbon:hover, .ribbon:focus-visible { color: #fff; background: #7d4a08; }
+.ribbon-track { display: inline-flex; width: max-content; animation: ribbon-scroll 38s linear infinite; }
+.ribbon-group { display: inline-flex; flex-shrink: 0; }
+.ribbon-item { padding: .55rem 0; }
+.ribbon-item::after { content: '★'; padding: 0 2rem; opacity: .75; }
+.ribbon:hover .ribbon-track, .ribbon:focus-visible .ribbon-track { animation-play-state: paused; }
+@keyframes ribbon-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .ribbon { white-space: normal; text-align: center; }
+  .ribbon-track { animation: none; display: block; width: auto; }
+  .ribbon-group + .ribbon-group, .ribbon-group .ribbon-item + .ribbon-item { display: none; }
+  .ribbon-item::after { content: none; }
+}
+@media print { .ribbon { display: none !important; } }
