@@ -4,7 +4,28 @@ import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
 import { experience, fieldAssignments, education, certificates } from '../data/career';
 import { publications, typeLabels, details } from '../data/publications';
-import { skillGroups } from '../data/work';
+import { skillGroups, projects } from '../data/work';
+
+const competencies = [
+  ['Research design & methodology', 'Study design, sampling, sample size and power calculations, analysis plans and protocol methodology.'],
+  ['Advanced statistical analysis', 'GLMs, multilevel, survival and Bayesian models, propensity score matching, difference-in-differences and complex survey weights, in R, Stata and Python.'],
+  ['Data systems & quality assurance', 'KoboToolbox, ODK and SurveyCTO tools with real-time validation; same-day quality checks, documented cleaning pipelines, audit trails and dataset harmonisation.'],
+  ['Qualitative & mixed methods', 'Key informant interviews, focus group discussions, photovoice and participatory systems mapping; coding and analysis in NVivo and MAXQDA.'],
+  ['Scientific writing & publication', 'Manuscripts, systematic reviews, point-by-point responses to reviewers, technical reports, evidence briefs and grant proposal sections.'],
+  ['Leadership & team management', 'Leading field teams and enumerators, coordinating multi-district data collection, facilitating stakeholder and community workshops, and running client assignments.'],
+  ['Teaching, training & mentorship', 'University statistics lecturing, hands-on R and Stata training, and methodological support for more than 30 Master’s and PhD students.'],
+  ['Data visualisation & digital tools', 'Interactive and PDF dashboards, websites and data applications, version control with GitHub, and responsible, verified use of AI tools.'],
+];
+
+const leadership = [
+  'Field Team Lead, Improving Freight Flow and Predictability on Uganda’s Northern Corridor (Nov 2026): led data collection at the Elegu and Kamdini stations and conducted driver interviews, KIIs and FGDs.',
+  'Coordinates and supervises field data capture and enumerators across Kampala, Wakiso, Kasese and Hoima for the Urban Action Lab (2025 – present).',
+  'Led community entry and informed consent across Moroto, Kotido and Nakapiripirit during the UNCDF Climate Risk & Vulnerability Assessment (2026).',
+  'Co-founded ASCA Consult (2026), delivering study design, analysis and training assignments for academic and development clients.',
+  'Lead Trainer, R Programming, in the ASCA 10-day R & Stata training (March – April 2026).',
+  'Facilitates community co-design and systems-mapping workshops in Kampala’s informal settlements under the Urban Futures programme.',
+  'Supervises interns and mentors students at Metropolitan International University; has supported more than 30 Master’s and PhD students.',
+];
 ---
 <Base title="Curriculum Vitae" description="Curriculum vitae of Muruhukye Jacob — biostatistician, climate and health researcher, lecturer and statistical consultant in Kampala, Uganda.">
   <section class="section cv">
@@ -15,12 +36,21 @@ import { skillGroups } from '../data/work';
       </div>
       <header class="cv-head">
         <h1>{site.name}</h1>
-        <p class="role">Biostatistician | Climate & Health Researcher | Lecturer | Statistical Consultant</p>
+        <p class="role">Biostatistician | Climate & Health Researcher | Research Team Leader | Lecturer | Statistical Consultant</p>
         <p class="muted">{site.location} · <a href={site.url}>{site.url.replace('https://', '')}</a> · <a href={site.links.linkedin}>LinkedIn</a> · <a href={site.links.orcid}>ORCID {site.orcidId}</a></p>
       </header>
 
-      <h2>Profile</h2>
-      <p>Biostatistician and researcher (BSc Statistics, Kyambogo University; Master of Biostatistics, Makerere University School of Public Health) working on climate change, health and urban resilience research at Makerere University’s Centre for Climate Change Research and Innovation (MUCCRI) and the Urban Action Lab. I support research from design to publication: methodology, electronic data collection tool design, field data quality assurance, quantitative and qualitative analysis, and manuscript writing. Eleven research outputs published in 2026 (two as first author); more than 30 Master’s and PhD students supported.</p>
+      <h2>Professional profile</h2>
+      <p>Biostatistician, researcher and university lecturer with hands-on experience across the full research cycle — from study design, sampling and electronic data collection systems to advanced statistical analysis, scientific writing and publication. I hold a Master of Biostatistics from Makerere University School of Public Health and a Bachelor of Science in Statistics from Kyambogo University, and I work as a Statistician and Researcher at Makerere University’s Centre for Climate Change Research and Innovation (MUCCRI) and the Urban Action Lab on climate change, health and urban resilience.</p>
+      <p>I lead teams and deliver results in demanding field and academic settings. I have led data collection teams at weigh stations on Uganda’s Northern Corridor, coordinated field data capture across four districts, worked in Karamoja throughout a 24-day climate risk and vulnerability assessment, and facilitated community co-design workshops in Kampala’s informal settlements. In 2026 I published eleven research outputs (two as first author and one as corresponding author), co-founded ASCA Consult, served as Lead Trainer for R programming and lectured in statistics at Metropolitan International University. I take full ownership of the tasks I am given, adapt quickly to new methods, tools and settings, and deliver accurate, well-documented work.</p>
+
+      <h2>Core competencies</h2>
+      <div class="comp">
+        {competencies.map(([t, d]) => <div><strong>{t}.</strong> {d}</div>)}
+      </div>
+
+      <h2>Leadership and management</h2>
+      <ul class="lead-list">{leadership.map((l) => <li>{l}</li>)}</ul>
 
       <h2>Professional experience</h2>
       {experience.map((e) => (
@@ -40,6 +70,11 @@ import { skillGroups } from '../data/work';
         </div>
       ))}
 
+      <h2>Selected research projects</h2>
+      <ul class="lead-list">
+        {projects.map((p) => <li><strong>{p.title}</strong> — {p.location}, {p.period}. {p.role[0]}.</li>)}
+      </ul>
+
       <h2>Education</h2>
       {education.map((e) => (
         <div class="item">
@@ -58,6 +93,9 @@ import { skillGroups } from '../data/work';
 
       <h2>Technical skills</h2>
       {skillGroups.map((g) => <p><strong>{g.title}:</strong> {g.items.join(', ')}.</p>)}
+
+      <h2>Additional skills</h2>
+      <p>Interactive and PDF dashboard development; building websites, data systems and applications; graphic design for research communication (Canva); scientific and creative writing, including a research-learning novel and a statistics textbook in preparation; responsible use of AI; and a Class B driving permit for field logistics. Details and examples: <a href={`${site.url}/skills/`}>{site.url.replace('https://', '')}/skills/</a>.</p>
 
       <h2>Certificates</h2>
       <ul>{certificates.map((c) => <li>{c.title} — {c.issuer}{c.date ? `, ${c.date}` : ''}.</li>)}</ul>
@@ -81,5 +119,12 @@ import { skillGroups } from '../data/work';
   .item ul { margin: .3rem 0 0; padding-left: 1.1rem; }
   .pubs { padding-left: 1.3rem; }
   .pubs li { margin: .45rem 0; font-size: .97rem; }
+  .cv p, .cv li, .comp > div { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
+  .cv .cv-head p, .cv .cv-actions { text-align: left; }
+  .comp { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: .7rem 1.6rem; }
+  .comp strong { color: var(--navy); }
+  .lead-list { padding-left: 1.1rem; }
+  .lead-list li { margin: .4rem 0; }
+  .cv a { overflow-wrap: anywhere; }
   @media print { .cv h2 { margin: 1rem 0 .5rem; } .cv { padding: 0; } }
 </style>

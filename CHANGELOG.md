@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24 (CV)
+- CV page text justified (with hyphenation); CV strengthened with a two-paragraph professional profile, core competencies, a leadership and management section, selected research projects and additional skills; header adds "Research Team Leader".
+- Public CV PDF regenerated (8 pages; still no phone number).
+
 ## 2026-12-24 (My Skills)
 - New "My Skills" page (/skills/): dashboards, GitHub, graphic design, novel writing, scientific writing, Class B driving, responsible use of AI, building systems and applications, plus the technical toolkit.
 - Example interactive dashboard (/skills/dashboards/survey-monitoring/, synthetic data) with a step-by-step guide, filters, drill-down, table views and CSV export; matching PDF snapshot in public/dashboards/ (regenerate with scripts/make-dashboard-pdf.py).
