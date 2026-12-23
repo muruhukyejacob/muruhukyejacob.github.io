@@ -4,6 +4,10 @@ import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import { site } from '../data/site';
 import { reasons, testimonials } from '../data/feedback';
+// Drafts are shown only in a local preview build (PUBLIC_PREVIEW_DRAFTS=1), never on the live site.
+const showDrafts = import.meta.env.PUBLIC_PREVIEW_DRAFTS === '1';
+const shown = testimonials.filter((t) => t.status === 'approved' || showDrafts);
+const initials = (n: string) => n.split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
 ---
 <Base title="Feedback and Recommendations" description="Why researchers, organisations and students work with Muruhukye Jacob, feedback from clients and collaborators, and a form to share your own feedback.">
   <PageHero eyebrow="Feedback" title="Why work with me" lead="Why researchers, organisations and students choose to collaborate with me, and a place to share your experience of working together." />
@@ -30,44 +34,48 @@ import { reasons, testimonials } from '../data/feedback';
     </div>
   </section>
 
-  <section class="section alt">
-    <div class="container">
-      <h2>Feedback from clients and collaborators</h2>
-      {testimonials.length > 0 ? (
-        <div class="tgrid shuffle">
-          {testimonials.map((t) => (
-            <figure class="card tcard">
-              <blockquote>“{t.quote}”</blockquote>
-              <figcaption><strong>{t.name}</strong><span>{t.role} · {t.relation}</span></figcaption>
+  {shown.length > 0 && (
+    <section class="section alt">
+      <div class="container">
+        <h2 class="rec-h">What clients and collaborators say</h2>
+        <div class="fb-grid shuffle">
+          {shown.map((t) => (
+            <figure class="fb-card">
+              <figcaption>
+                <span class="avatar" aria-hidden="true">{initials(t.name)}</span>
+                <strong>{t.name}</strong>
+              </figcaption>
+              <blockquote>{t.message}</blockquote>
             </figure>
           ))}
         </div>
-      ) : (
-        <p class="muted">Feedback from clients and collaborators will appear here once it has been received and the authors have agreed to it being shown.</p>
-      )}
+      </div>
+    </section>
+  )}
+
+  <section class="section">
+    <div class="container fb-cta">
+      <h2>Worked with me?</h2>
+      <p class="muted">Your feedback helps others decide whether I am the right partner for their project. Feedback is reviewed before anything is published.</p>
+      <button type="button" class="btn btn-primary" id="fb-open">Leave Your Feedback</button>
+      <p id="fb-thanks" class="thanks" hidden role="status">Thank you. Please press send in your email application to deliver your feedback.</p>
+      <p class="services">Need support with research consultancy, biostatistics, data analysis, statistical programming, academic mentorship or digital data collection? <a href="/contact/">Contact me</a>.</p>
     </div>
   </section>
 
-  <section class="section">
-    <div class="container narrow">
-      <h2>Share your feedback</h2>
-      <p class="muted">Have you worked with me? Your feedback is sent privately to me by email and is not published on this site. Selected comments may be shown only with your permission.</p>
-      <form id="fb-form" class="form" data-u={site.emailUser} data-d={site.emailDomain}>
-        <label>Your name<input name="name" required autocomplete="name" /></label>
-        <label>Position and organisation (optional)<input name="org" autocomplete="organization" /></label>
-        <label>How we worked together
-          <select name="rel">
-            <option>Client</option><option>Research collaborator</option><option>Student</option><option>Training participant</option><option>Colleague</option>
-          </select>
-        </label>
-        <label>Your feedback<textarea name="msg" rows="5" required></textarea></label>
-        <label class="check"><input type="checkbox" name="ok" /> You may show my feedback on this website with my name</label>
-        <button class="btn btn-primary" type="submit"><Icon name="mail" size={18} /> Post feedback</button>
-        <p class="muted small">Posting opens your email application with the feedback ready to send.</p>
-      </form>
-      <p id="fb-thanks" class="thanks" hidden role="status">Thank you. Please press send in your email application to deliver your feedback.</p>
-    </div>
-  </section>
+  <dialog id="fb-dialog" class="fb-dialog" aria-labelledby="fb-title">
+    <form id="fb-form" class="form" method="dialog" data-u={site.emailUser} data-d={site.emailDomain}>
+      <h2 id="fb-title">Leave Your Feedback</h2>
+      <label>Your name<input name="name" required autocomplete="name" /></label>
+      <label>Your feedback<textarea name="msg" rows="5" required></textarea></label>
+      <label class="check"><input type="checkbox" name="ok" /> I agree to my name and feedback being shown on this website after review</label>
+      <p class="muted small">Submitting opens your email application with your feedback addressed to me.</p>
+      <div class="actions">
+        <button class="btn btn-primary" type="submit">Submit feedback</button>
+        <button class="btn btn-ghost" type="button" id="fb-cancel">Cancel</button>
+      </div>
+    </form>
+  </dialog>
 </Base>
 <style>
   .reasons { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.2rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -90,16 +98,27 @@ import { reasons, testimonials } from '../data/feedback';
   .reason p { margin: 0; text-align: justify; hyphens: auto; }
   .badge { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: #1f6f78; color: #fff; }
   .cta { margin-top: 2rem; text-align: center; }
-  .alt { background: var(--paper, #f5f7f9); }
-  .tgrid { display: grid; gap: 1.2rem; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
-  .tcard { margin: 0; } .tcard blockquote { margin: 0 0 1rem; font-style: italic; }
-  .tcard figcaption { display: grid; gap: .2rem; } .tcard figcaption span { color: var(--muted, #5b6672); font-size: .9rem; }
-  .narrow { max-width: 760px; }
+  .alt { background: #eef3f6; }
+  .alt .rec-h { margin-top: 0; }
+  .fb-grid { column-count: 3; column-gap: 1.2rem; }
+  @media (max-width: 1000px) { .fb-grid { column-count: 2; } }
+  @media (max-width: 640px) { .fb-grid { column-count: 1; } }
+  .fb-card { display: block; break-inside: avoid; margin: 0 0 1.2rem; background: #fff; border: 1px solid #dfe4ea; border-radius: 14px; padding: 1.2rem 1.3rem 1.3rem; }
+  .fb-card figcaption { display: flex; align-items: center; gap: .75rem; margin-bottom: .8rem; color: var(--navy); }
+  .avatar { flex: 0 0 auto; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #e6f0f1; color: #1f6f78; font-weight: 700; font-size: .95rem; letter-spacing: .02em; }
+  .fb-card:nth-child(3n+2) .avatar { background: #f8eedf; color: #9a5f10; }
+  .fb-card:nth-child(3n) .avatar { background: #e7ecf3; color: #0e2a47; }
+  .fb-card blockquote { margin: 0; line-height: 1.6; color: var(--ink); }
+  .fb-cta { max-width: 760px; text-align: center; }
+  .fb-cta .services { margin-top: 1.5rem; }
+  .fb-dialog { border: 0; border-radius: 16px; padding: 1.6rem; width: min(560px, calc(100vw - 2rem)); box-shadow: 0 20px 60px rgba(14, 42, 71, .3); }
+  .fb-dialog::backdrop { background: rgba(14, 42, 71, .55); }
+  .fb-dialog h2 { margin: 0 0 .3rem; font-size: 1.4rem; }
+  .actions { display: flex; gap: .7rem; flex-wrap: wrap; }
   .form { display: grid; gap: 1rem; margin-top: 1rem; }
   .form label { display: grid; gap: .35rem; font-weight: 600; font-size: .95rem; color: var(--navy); }
   .form label.check { display: flex; gap: .5rem; align-items: center; font-weight: 400; }
   .form input:not([type=checkbox]), .form select, .form textarea { font: inherit; font-weight: 400; padding: .7rem .9rem; border: 1px solid #cfd5dc; border-radius: 10px; background: #fff; color: var(--ink); }
-  .form button { justify-self: start; }
   .form[hidden], .thanks[hidden] { display: none; }
   .small { font-size: .85rem; margin: 0; }
   .thanks { margin-top: 1rem; padding: 1rem 1.2rem; border-left: 4px solid #1f6f78; background: #eef6f6; border-radius: 8px; }
@@ -129,15 +148,18 @@ import { reasons, testimonials } from '../data/feedback';
   tEl.textContent = cards[0].querySelector('p')!.textContent; hEl.textContent = cards[0].querySelector('h3')!.textContent;
   [...dots.children].forEach((d, j) => d.setAttribute('aria-selected', String(j === 0)));
   restart();
+  const dlg = document.getElementById('fb-dialog') as HTMLDialogElement;
   const form = document.getElementById('fb-form') as HTMLFormElement;
   const thanks = document.getElementById('fb-thanks')!;
+  document.getElementById('fb-open')!.addEventListener('click', () => { thanks.hidden = true; dlg.showModal(); });
+  document.getElementById('fb-cancel')!.addEventListener('click', () => dlg.close());
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const f = new FormData(form);
     const addr = `${form.dataset.u}@${form.dataset.d}`;
     const subject = `Website feedback from ${f.get('name')}`;
-    const body = `${f.get('msg')}\n\n— ${f.get('name')}${f.get('org') ? ', ' + f.get('org') : ''} (${f.get('rel')})\nPermission to show on website: ${f.get('ok') ? 'Yes' : 'No'}`;
+    const body = `${f.get('msg')}\n\n— ${f.get('name')}\nPermission to show on website after review: ${f.get('ok') ? 'Yes' : 'No'}`;
     window.location.href = `mailto:${addr}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    form.reset(); form.hidden = true; thanks.hidden = false;
+    form.reset(); dlg.close(); thanks.hidden = false;
   });
 </script>

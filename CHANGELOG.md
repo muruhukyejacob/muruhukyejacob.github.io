@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-24 (feedback cards; footer)
+- Feedback page: client feedback cards (initials avatar, name, message); ten messages stored as drafts in src/data/feedback.ts and shown only once set to 'approved'. Old feedback form and empty notice removed; new "Leave Your Feedback" button opens a dialog that emails feedback for review.
+- Footer: smaller bottom band for the copyright line.
+
 ## 2026-12-24 (GitHub link removed; Feedback restyle)
 - Removed every link to the GitHub profile and repository (footer, social links, structured data, My Skills page, example dashboard). Restore by setting `links.github` in src/data/site.ts.
 - Google Scholar, ORCID and LinkedIn links (footer and CV) now open in a new tab.
