@@ -99,6 +99,11 @@ p { margin: 0 0 1em; }
 .site-footer ul { list-style: none; padding: 0; margin: 0; }
 .site-footer li { margin: .3rem 0; }
 .site-footer .legal { border-top: 1px solid rgba(255, 255, 255, .12); margin: 1.4rem 0 0; padding-top: .8rem; font-size: .82rem; line-height: 1.4; }
+.site-footer .legal { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .4rem 1.5rem; }
+.site-footer .legal p { margin: 0; }
+.site-footer .visits { display: inline-flex; align-items: center; gap: .4rem; color: #c9d6e4; }
+.site-footer .visits[hidden] { display: none; }
+.site-footer .visits strong { color: #fff; font-variant-numeric: tabular-nums; }
 
 .socials { display: flex; gap: .6rem; flex-wrap: wrap; }
 .socials a { display: inline-flex; align-items: center; gap: .45rem; padding: .5rem .85rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--navy); text-decoration: none; font-size: .9rem; font-weight: 600; }
