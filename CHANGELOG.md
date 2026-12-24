@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-24 (larger project photos)
+- Projects page: project photos now take almost half of each card (about 380px → 550px wide on desktop) and gallery photos are larger; higher-resolution image sizes generated.
+
 ## 2026-12-24 (My Skills redesign; new example dashboard)
 - My Skills rebuilt as an interactive skills explorer: side menu (horizontal on phones) switching between seven skill panels, deep links (e.g. /skills/#driving), keyboard navigation, previous/next links; searchable and filterable technical toolkit.
 - New example dashboard /skills/dashboards/health-services/ (maternal and child health services; fictional districts and facilities; simulated data from scripts/make-health-dashboard-data.py). Replaces the previous learning and coaching dashboard, which has been removed with its preview image.
